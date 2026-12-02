@@ -57,13 +57,21 @@ test_output/
 输出文件说明：
 
 scout_执行时间.json：侦察决定、调查记录与源码证据。
+
 recovery_report.json：恢复方案、执行记录、验证结果及最终状态。
+
 recovered_export.py：生成的包装入口；直接复用原入口时可能没有此文件。
+
 install_N.log：依赖安装日志。
+
 export_N.log：导出日志。
+
 validation_N.log：ONNX 结构及数值验证日志。
+
 *.onnx：导出的模型。
+
 *.onnx.data：部分导出方式生成的外部张量数据
+
 *.validation.npz：验证输入及原 PyTorch 模型参考输出。
 
 日志中的 N 表示恢复方案的尝试次数
