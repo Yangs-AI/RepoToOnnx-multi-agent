@@ -21,7 +21,9 @@ Agent2 和 Agent3 是并列分支，每次由 Agent1 的决定选择其中一个
 在仓库根目录执行：
 
 conda create -n repo_to_onnx python=3.11
+
 conda activate repo_to_onnx
+
 python -m pip install -r requirements.txt
 
 准备好可用的 Codex 命令行程序，并在当前用户下完成登录：
@@ -45,14 +47,22 @@ python -m repo2paper_1113.agent_workflow "待测试路径"
 如：
 test_output/
 ├── scout_执行时间.json
+
 └── scout_执行时间/
-    ├── recovery_report.json
-    ├── recovered_export.py
-    ├── install_1.log
-    ├── export_1.log
-    ├── validation_1.log
-    ├── 模型名称.onnx
-    ├── 模型名称.validation.npz
+
+  ├── recovery_report.json
+    
+  ├── recovered_export.py
+
+  ├── install_1.log
+  
+  ├── export_1.log
+  
+  ├── validation_1.log
+  
+  ├── 模型名称.onnx
+  
+  ├── 模型名称.validation.npz
     
 输出文件说明：
 
