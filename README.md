@@ -39,30 +39,34 @@ codex login
 在包含 `repo2paper_1113` 文件夹的仓库根目录执行：
 
 python -m repo2paper_1113.agent_workflow "待测试路径"
+
 执行阶段会运行项目代码及生成的导出脚本。
 
 ## 输出
 
 输出默认位于仓库根目录的 `test_output`：
+
 如：
+
 test_output/
+
 ├── scout_执行时间.json
 
 └── scout_执行时间/
 
-  ├── recovery_report.json
+    ├── recovery_report.json
     
-  ├── recovered_export.py
+    ├── recovered_export.py
 
-  ├── install_1.log
+    ├── install_1.log
   
-  ├── export_1.log
+    ├── export_1.log
   
-  ├── validation_1.log
+    ├── validation_1.log
   
-  ├── 模型名称.onnx
+    ├── 模型名称.onnx
   
-  ├── 模型名称.validation.npz
+    ├── 模型名称.validation.npz
     
 输出文件说明：
 
