@@ -40,7 +40,7 @@ def build_output_instructions(repo_path: Path, task_dir: Path):
 
 ready 表示已经准备好一次执行尝试，不表示已经执行或通过 ONNX 验证。
 dependencies 填写 pip 依赖需求，例如 "onnxscript>=0.1"，不接受 pip 选项或 shell 命令。
-根据项目依赖声明或源码确定实际发行包名称与版本，并在 reason 中说明依据。
+dependencies 包含脚本实际需要的原模型框架及 ONNX 转换工具；根据项目依赖声明、源码和转换工具的兼容要求确定实际发行包名称与版本，并在 reason 中说明依据。
 未指定目标运行环境的 opset 限制时，依据当前导出器支持情况选择版本，不无依据地指定旧版本。
 宿主程序在当前 Python 环境安装 dependencies 及 numpy、onnx、onnxruntime，缺少可安装的软件包不直接构成 blocked。
 command 是参数列表，第一项必须是当前解释器 {sys.executable}。
@@ -48,18 +48,20 @@ working_directory 使用绝对路径，位于项目或本次输出目录 {task_d
 expected_onnx_path 使用本次输出目录内的绝对 .onnx 路径，并使运行参数或脚本实际写到该处。
 直接复用原入口时 generated_script=null。
 需要包装入口时，generated_script 返回可直接保存执行的完整 Python 源码，程序会保存为 {task_dir / 'recovered_export.py'}。
+脚本应严格按原项目框架构造或加载模型、设置推理状态并调用对应的 ONNX 转换工具。
 这时 command 第二项必须是上述脚本的绝对路径，changes 说明为何生成以及复用了哪些原实现。
 包装入口必须自行处理原项目导入路径和相对资源路径，不能假设工作目录自动加入 sys.path。
 必要配置、资源、系统依赖或版本冲突无法解决，或无法可靠进行数值比较时返回 blocked，并在 known_gaps 说明具体原因；known_gaps 也可记录不阻塞尝试但待运行确认的限制。
 reason 说明目标模型、关键结构配置及依据、参数来源和导出覆盖范围；使用初始化参数时说明未恢复原训练模型的预测能力。
 宿主程序将实际安装依赖、执行导出、检查 ONNX 并用 ONNX Runtime CPU 执行数值比较；失败信息会反馈到本会话，由你修复完整方案。
-导出和参考计算必须使用同一模型实例、同一参数、同一组输入及 eval 模式，参考输出必须来自原 PyTorch forward，不能使用 ONNX Runtime 输出或手填结果替代。
+根据原项目框架选择有依据的 ONNX 导出方式。导出和参考计算必须使用同一组模型参数、配置、必要状态和测试输入，并采用原框架对应的推理模式。
+参考输出必须通过原框架执行原模型实现获得，不得使用 ONNX Runtime 输出、手填结果或另行改写的近似模型作为参考。
 同时保存 expected_onnx_path 去掉 .onnx 后加 .validation.npz 的文件，用 numpy.savez 保存数值数组。
 至少准备十组不同的合法输入，包含符合输入语义的非零且有变化的样本，不能只用全零或重复输入；使用随机输入时固定随机种子。
 优先覆盖不同的合法输入情形，不要仅生成同一形状、同一分布的随机输入；根据原模型源码、配置和输入约束选择典型值、合法边界值及能够触发不同计算分支的输入。
 仅当原模型和导出图支持动态形状时，测试不同的合法 batch size 或动态维度；保持多输入之间的关联约束。
 在 reason 中说明各组样本的构造依据、计划测试的情形和尚未覆盖的范围；分支覆盖若未实际测量，不得声称已得到分支覆盖率或覆盖全部分支。
-每组分别运行同一 PyTorch 模型得到参考输出；NPZ 键为 样本编号:input:实际ONNX输入名 和 样本编号:output:实际ONNX输出名，例如 case0:input:x、case0:output:y，每组包含所有图输入输出。
+每组输入均通过原框架执行目标模型，取得参考输出并转换为 NumPy 数组；按实际 ONNX 接口对齐输入输出的名称、顺序、形状和数据类型。NPZ 键为 样本编号:input:实际ONNX输入名 和 样本编号:output:实际ONNX输出名，例如 case0:input:x、case0:output:y，每组包含所有图输入输出。
 嵌套输入输出按真实导出接口对应到 ONNX 张量名称。
 必须保证参考计算与导出的随机状态、模型状态一致。
 """
@@ -102,6 +104,7 @@ def execute_plan(result: RecoveryResult, task_dir: Path, attempt_number: int, ex
                 "numpy",
                 "onnx",
                 "onnxruntime",
+                "networkx>=3.4",
                 *result.dependencies,
             ],
             task_dir,
@@ -110,10 +113,14 @@ def execute_plan(result: RecoveryResult, task_dir: Path, attempt_number: int, ex
 
     output_path.unlink(missing_ok=True)
     output_path.with_suffix(".validation.npz").unlink(missing_ok=True)
+    output_path.with_suffix(".dag.json").unlink(missing_ok=True)
     run_step("export", result.command, Path(result.working_directory))
 
     process = run_step("validation", [sys.executable, str(validation_script), str(output_path)], task_dir)
     execution["verification"] = json.loads(process.stdout)
+    dag_script = Path(__file__).with_name("onnx_to_dag.py")
+    process = run_step("dag", [sys.executable, str(dag_script), str(output_path)], task_dir)
+    execution["dag"] = json.loads(process.stdout)
     execution["onnx_path"] = str(output_path)
     execution["sample_path"] = str(output_path.with_suffix(".validation.npz"))
 
@@ -181,7 +188,7 @@ def run_preparation(scout_report: dict, task_dir: Path, target_agent: str, instr
                     message = f"{step['stage']} 失败，退出码 {error.returncode}。请读取完整日志：{step['log_path']}"
                     attempt["execution_error"] = message
                     if attempt_number == max_attempts:
-                        raise RuntimeError("安装、导出或验证失败，已达到修复次数上限，详见恢复报告和日志") from error
+                        raise RuntimeError("安装、导出、验证或 DAG 转换失败，已达到修复次数上限，详见恢复报告和日志") from error
                     prompt = f"实际执行失败：{message}\n执行记录：{json.dumps(execution, ensure_ascii=False)}\n读取日志，修正依赖、配置、导出或参考样本代码，返回完整方案。不得模拟原计算或伪造参考输出。确实无法解决才返回 blocked。"
                     continue
                 report["status"] = "succeeded"

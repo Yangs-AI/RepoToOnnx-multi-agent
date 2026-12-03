@@ -62,6 +62,7 @@ def display_result(result):
             verification = recovery_report["execution"]["verification"]
             print(f"\n导出成功（succeeded），ONNX 结构检查及 {verification['sample_count']} 组不同输入的数值一致性检查通过。")
             print(f"验证范围：{verification['scope']}")
+            print(f"DAG 路径：{recovery_report['execution']['dag']['dag_path']}")
         else:
             print("\n恢复阶段阻塞（blocked），尚未完成可执行方案。")
 
