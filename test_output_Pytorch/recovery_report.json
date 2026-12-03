@@ -1,0 +1,1052 @@
+{
+  "repo_path": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx",
+  "target_agent": "existing_export_recovery",
+  "status": "succeeded",
+  "input_decision": {
+    "status": "ready",
+    "target_agent": "existing_export_recovery",
+    "reason": "已确认可恢复的真实导出链：beginner_source/onnx/export_simple_model_to_onnx_tutorial.py 在第64–80行定义 ImageClassifierModel，第90行直接初始化，第92行构造形状为(1,1,32,32)的输入，第93行调用 torch.onnx.export(..., dynamo=True)，第105行保存 image_classifier_model.onnx。结构明确为两层卷积(1→6→16，卷积核5)、池化及三层全连接(400→120→84→10)，不依赖预训练权重或外部配置即可生成原实现的实例参数。下一阶段可沿此模块级入口恢复导出，并复用现有 ONNX checker 和 ONNX Runtime 数值对比代码。本仓库包含多个教程模型，未指定唯一目标；本次以具有完整模型、参数初始化、导出和验证链的 ImageClassifierModel 为主要转交对象，同时阅读了控制流及算子注册教程，未将其视为同一模型。",
+    "candidate_assessments": [
+      {
+        "candidate_id": "export_call:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:93:15",
+        "candidate_role": "example",
+        "model_trace_status": "complete",
+        "entry_trace_status": "complete"
+      }
+    ],
+    "evidence_ids": [
+      "export_call:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:93:15",
+      "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:59:93",
+      "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:105:113",
+      "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:157:186",
+      "source:beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py:53:74",
+      "source:beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py:113:138",
+      "source:beginner_source/onnx/onnx_registry_tutorial.py:78:106",
+      "source:beginner_source/onnx/onnx_registry_tutorial.py:138:167",
+      "source:beginner_source/onnx/onnx_registry_tutorial.py:203:230"
+    ],
+    "known_gaps": [
+      "仅完成静态侦察，未安装依赖或执行项目代码；PyTorch、onnx、onnxscript 和 onnxruntime 的兼容版本及实际导出结果留待下一阶段验证。",
+      "主候选使用随机初始化且未设置随机种子。下一阶段需保留同一模型实例的参数用于导出与对比；无需恢复训练权重。",
+      "覆盖范围为 Python 导出关键词定位及三个 ONNX 教程的源码核对，单文件检查器仅扫描了主候选文件；未逐一追踪其他训练教程模型。",
+      "控制流教程存在语义差异：原 forward 判断 x.sum() 是否非零，导出前替换的 new_forward 判断 x.sum()>0；负值分支行为不同。若后续覆盖此模型，必须先恢复原始条件语义，不能直接把现有导出视为与原实现一致。"
+    ]
+  },
+  "evidence_records": {
+    "export_call:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:93:15": {
+      "file_path": "beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+      "line": 93,
+      "column": 15,
+      "call_name": "torch.onnx.export",
+      "context": {
+        "call_expression": "torch.onnx.export(torch_model, example_inputs, dynamo=True)",
+        "scope": {
+          "type": "module",
+          "name": "<module>",
+          "qualified_name": "<module>",
+          "line": 1
+        },
+        "control_flow": [],
+        "arguments": {
+          "positional": [
+            {
+              "expression": "torch_model",
+              "sources": [
+                {
+                  "name": "torch_model",
+                  "source_type": "assignment",
+                  "line": 90,
+                  "statement": "torch_model = ImageClassifierModel()",
+                  "value_expression": "ImageClassifierModel()",
+                  "dependencies": [
+                    {
+                      "name": "ImageClassifierModel",
+                      "source_type": "unresolved"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "expression": "example_inputs",
+              "sources": [
+                {
+                  "name": "example_inputs",
+                  "source_type": "assignment",
+                  "line": 92,
+                  "statement": "example_inputs = (torch.randn(1, 1, 32, 32),)",
+                  "value_expression": "(torch.randn(1, 1, 32, 32),)",
+                  "dependencies": [
+                    {
+                      "name": "torch",
+                      "source_type": "unresolved"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "keywords": {
+            "dynamo": {
+              "expression": "True",
+              "sources": []
+            }
+          },
+          "model": {
+            "expression": "torch_model",
+            "sources": [
+              {
+                "name": "torch_model",
+                "source_type": "assignment",
+                "line": 90,
+                "statement": "torch_model = ImageClassifierModel()",
+                "value_expression": "ImageClassifierModel()",
+                "dependencies": [
+                  {
+                    "name": "ImageClassifierModel",
+                    "source_type": "unresolved"
+                  }
+                ]
+              }
+            ]
+          },
+          "input": {
+            "expression": "example_inputs",
+            "sources": [
+              {
+                "name": "example_inputs",
+                "source_type": "assignment",
+                "line": 92,
+                "statement": "example_inputs = (torch.randn(1, 1, 32, 32),)",
+                "value_expression": "(torch.randn(1, 1, 32, 32),)",
+                "dependencies": [
+                  {
+                    "name": "torch",
+                    "source_type": "unresolved"
+                  }
+                ]
+              }
+            ]
+          },
+          "output": null
+        },
+        "entry_calls": [
+          {
+            "type": "module_execution",
+            "line": 1,
+            "expression": "<module>",
+            "inside_main_guard": false
+          }
+        ]
+      },
+      "candidate_id": "export_call:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:93:15"
+    },
+    "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:59:93": {
+      "file_path": "beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+      "start_line": 59,
+      "end_line": 93,
+      "source": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n\nclass ImageClassifierModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.conv1 = nn.Conv2d(1, 6, 5)\n        self.conv2 = nn.Conv2d(6, 16, 5)\n        self.fc1 = nn.Linear(16 * 5 * 5, 120)\n        self.fc2 = nn.Linear(120, 84)\n        self.fc3 = nn.Linear(84, 10)\n\n    def forward(self, x: torch.Tensor):\n        x = F.max_pool2d(F.relu(self.conv1(x)), (2, 2))\n        x = F.max_pool2d(F.relu(self.conv2(x)), 2)\n        x = torch.flatten(x, 1)\n        x = F.relu(self.fc1(x))\n        x = F.relu(self.fc2(x))\n        x = self.fc3(x)\n        return x\n\n\n######################################################################\n# 3. Export the model to ONNX format\n# ----------------------------------\n#\n# Now that we have our model defined, we need to instantiate it and create a random 32x32 input.\n# Next, we can export the model to ONNX format.\n\ntorch_model = ImageClassifierModel()\n# Create example inputs for exporting the model. The inputs should be a tuple of tensors.\nexample_inputs = (torch.randn(1, 1, 32, 32),)\nonnx_program = torch.onnx.export(torch_model, example_inputs, dynamo=True)"
+    },
+    "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:105:113": {
+      "file_path": "beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+      "start_line": 105,
+      "end_line": 113,
+      "source": "onnx_program.save(\"image_classifier_model.onnx\")\n\n######################################################################\n# You can load the ONNX file back into memory and check if it is well formed with the following code:\n\nimport onnx\n\nonnx_model = onnx.load(\"image_classifier_model.onnx\")\nonnx.checker.check_model(onnx_model)"
+    },
+    "source:beginner_source/onnx/export_simple_model_to_onnx_tutorial.py:157:186": {
+      "file_path": "beginner_source/onnx/export_simple_model_to_onnx_tutorial.py",
+      "start_line": 157,
+      "end_line": 186,
+      "source": "import onnxruntime\n\nonnx_inputs = [tensor.numpy(force=True) for tensor in example_inputs]\nprint(f\"Input length: {len(onnx_inputs)}\")\nprint(f\"Sample input: {onnx_inputs}\")\n\nort_session = onnxruntime.InferenceSession(\n    \"./image_classifier_model.onnx\", providers=[\"CPUExecutionProvider\"]\n)\n\nonnxruntime_input = {input_arg.name: input_value for input_arg, input_value in zip(ort_session.get_inputs(), onnx_inputs)}\n\n# ONNX Runtime returns a list of outputs\nonnxruntime_outputs = ort_session.run(None, onnxruntime_input)[0]\n\n####################################################################\n# 7. Compare the PyTorch results with the ones from the ONNX Runtime\n# ------------------------------------------------------------------\n#\n# The best way to determine whether the exported model is looking good is through numerical evaluation\n# against PyTorch, which is our source of truth.\n#\n# For that, we need to execute the PyTorch model with the same input and compare the results with ONNX Runtime's.\n# Before comparing the results, we need to convert the PyTorch's output to match ONNX's format.\n\ntorch_outputs = torch_model(*example_inputs)\n\nassert len(torch_outputs) == len(onnxruntime_outputs)\nfor torch_output, onnxruntime_output in zip(torch_outputs, onnxruntime_outputs):\n    torch.testing.assert_close(torch_output, torch.tensor(onnxruntime_output))"
+    },
+    "source:beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py:53:74": {
+      "file_path": "beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py",
+      "start_line": 53,
+      "end_line": 74,
+      "source": "class ForwardWithControlFlowTest(torch.nn.Module):\n    def forward(self, x):\n        if x.sum():\n            return x * 2\n        return -x\n\n\nclass ModelWithControlFlowTest(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.mlp = torch.nn.Sequential(\n            torch.nn.Linear(3, 2),\n            torch.nn.Linear(2, 1),\n            ForwardWithControlFlowTest(),\n        )\n\n    def forward(self, x):\n        out = self.mlp(x)\n        return out\n\n\nmodel = ModelWithControlFlowTest()"
+    },
+    "source:beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py:113:138": {
+      "file_path": "beginner_source/onnx/export_control_flow_model_to_onnx_tutorial.py",
+      "start_line": 113,
+      "end_line": 138,
+      "source": "def new_forward(x):\n    def identity2(x):\n        return x * 2\n\n    def neg(x):\n        return -x\n\n    return torch.cond(x.sum() > 0, identity2, neg, (x,))\n\n\nprint(\"the list of submodules\")\nfor name, mod in model.named_modules():\n    print(name, type(mod))\n    if isinstance(mod, ForwardWithControlFlowTest):\n        mod.forward = new_forward\n\n###############################################################################\n# Let's see what the FX graph looks like.\n\nprint(torch.export.export(model, (x,), strict=False))  \n\n###############################################################################\n# Let's export again.\n\nonnx_program = torch.onnx.export(model, (x,), dynamo=True)  \nprint(onnx_program.model) "
+    },
+    "source:beginner_source/onnx/onnx_registry_tutorial.py:78:106": {
+      "file_path": "beginner_source/onnx/onnx_registry_tutorial.py",
+      "start_line": 78,
+      "end_line": 106,
+      "source": "# Create a model that uses the operator torch.ops.aten.add.Tensor\nclass Model(torch.nn.Module):\n    def forward(self, input_x, input_y):\n        return torch.ops.aten.add.Tensor(input_x, input_y)\n\n\n# NOTE: The function signature (including parameter names) must match the signature of the unsupported PyTorch operator.\n# https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/native_functions.yaml\n# All attributes must be annotated with type hints.\ndef custom_aten_add(self, other, alpha: float = 1.0):\n    if alpha != 1.0:\n        alpha = op.CastLike(alpha, other)\n        other = op.Mul(other, alpha)\n    # To distinguish the custom implementation from the builtin one, we switch the order of the inputs\n    return op.Add(other, self)\n\n\nx = torch.tensor([1.0])\ny = torch.tensor([2.0])\n\n# Then we provide the custom implementation to the ONNX exporter as a ``custom_translation_table``.\nonnx_program = torch.onnx.export(\n    Model().eval(),\n    (x, y),\n    dynamo=True,\n    custom_translation_table={\n        torch.ops.aten.add.Tensor: custom_aten_add,\n    },\n)"
+    },
+    "source:beginner_source/onnx/onnx_registry_tutorial.py:138:167": {
+      "file_path": "beginner_source/onnx/onnx_registry_tutorial.py",
+      "start_line": 138,
+      "end_line": 167,
+      "source": "class GeluModel(torch.nn.Module):\n    def forward(self, input_x):\n        return torch.ops.aten.gelu(input_x)\n\n\n# Create a namespace for the custom operator using ONNX Script\n# ``com.microsoft`` is an official ONNX Runtime namespace\nmicrosoft_op = onnxscript.values.Opset(domain=\"com.microsoft\", version=1)\n\n# NOTE: The function signature (including parameter names) must match the signature of the unsupported PyTorch operator.\n# https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/native_functions.yaml\n# NOTE: All attributes must be annotated with type hints.\n# The function must be scripted using the ``@onnxscript.script()`` decorator when\n# using operators from custom domains. This may be improved in future versions.\nfrom onnxscript import FLOAT\n\n\n@onnxscript.script(microsoft_op)\ndef custom_aten_gelu(self: FLOAT, approximate: str = \"none\") -> FLOAT:\n    return microsoft_op.Gelu(self)\n\n\nonnx_program = torch.onnx.export(\n    GeluModel().eval(),\n    (x,),\n    dynamo=True,\n    custom_translation_table={\n        torch.ops.aten.gelu.default: custom_aten_gelu,\n    },\n)"
+    },
+    "source:beginner_source/onnx/onnx_registry_tutorial.py:203:230": {
+      "file_path": "beginner_source/onnx/onnx_registry_tutorial.py",
+      "start_line": 203,
+      "end_line": 230,
+      "source": "@torch.library.custom_op(\"mylibrary::add_and_round_op\", mutates_args=())\ndef add_and_round_op(input: torch.Tensor) -> torch.Tensor:\n    return torch.round(input + input)\n\n\n@add_and_round_op.register_fake\ndef _add_and_round_op_fake(tensor_x):\n    return torch.empty_like(tensor_x)\n\n\nclass AddAndRoundModel(torch.nn.Module):\n    def forward(self, input):\n        return add_and_round_op(input)\n\n\n# Implement the custom operator in ONNX using ONNX Script\ndef onnx_add_and_round(input):\n    return op.Round(op.Add(input, input))\n\n\nonnx_program = torch.onnx.export(\n    AddAndRoundModel().eval(),\n    (x,),\n    dynamo=True,\n    custom_translation_table={\n        torch.ops.mylibrary.add_and_round_op.default: onnx_add_and_round,\n    },\n)"
+    }
+  },
+  "attempts": [
+    {
+      "raw_response": "{\n  \"status\": \"ready\",\n  \"reason\": \"目标为 beginner_source/onnx/export_simple_model_to_onnx_tutorial.py 的原始 ImageClassifierModel：卷积 1→6→16、核大小5，两次 ReLU/最大池化，随后全连接400→120→84→10。包装从源码 AST 提取原类，不改写 forward，复用 dynamo=True 导出路线。参数来自固定种子的原模型初始化，无训练或检查点加载，未恢复训练模型的预测能力。输入保持教程的 float32 [1,1,32,32]，输出为[1,10]。12组样本包含标准正态、低幅/高幅正态、正负均匀值、零值、正负常量、横纵渐变、棋盘格和稀疏脉冲，用于比较不同数值幅度、符号及空间模式下的原 forward 与导出图；不宣称已测得分支覆盖率，不覆盖动态形状。源码说明 PyTorch 2.5 起提供此导出路线，并明确要求 onnx、onnxscript、onnxruntime；因此指定 torch>=2.5，其余不虚构版本锁定。requirements.txt 指向的 .ci/docker/requirements.txt 不存在。保留导出器默认 opset，不指定旧版本。ready 仅表示已准备执行方案，尚未安装或运行。\",\n  \"command\": [\n    \"C:\\\\anaconda\\\\envs\\\\ComputationalGraphExtractor_agent\\\\python.exe\",\n    \"D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261201_133110_218366\\\\recovered_export.py\"\n  ],\n  \"dependencies\": [\n    \"torch>=2.5\",\n    \"onnx\",\n    \"onnxscript\",\n    \"onnxruntime\",\n    \"numpy\"\n  ],\n  \"working_directory\": \"D:\\\\ComputationalGraphExtractor\\\\test_repos\\\\pytorch_tutorials_onnx\",\n  \"expected_onnx_path\": \"D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261201_133110_218366\\\\image_classifier_model.onnx\",\n  \"generated_script\": \"import ast\\nimport sys\\nfrom pathlib import Path\\n\\nimport numpy as np\\nimport onnx\\nimport torch\\nimport torch.nn as nn\\nimport torch.nn.functional as F\\n\\nROOT = Path(r'D:\\\\ComputationalGraphExtractor\\\\test_repos\\\\pytorch_tutorials_onnx')\\nOUT = Path(r'D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261201_133110_218366\\\\image_classifier_model.onnx')\\nSOURCE = ROOT / 'beginner_source/onnx/export_simple_model_to_onnx_tutorial.py'\\nsys.path.insert(0, str(ROOT))\\nsys.path.insert(0, str(SOURCE.parent))\\n\\n\\ndef load_original_class():\\n    tree = ast.parse(SOURCE.read_text(encoding='utf-8-sig'), filename=str(SOURCE))\\n    classes = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'ImageClassifierModel']\\n    if len(classes) != 1:\\n        raise RuntimeError('Expected exactly one original ImageClassifierModel definition')\\n    # Execute the original class only; the tutorial module otherwise exports to a hardcoded path.\\n    module = ast.Module(body=classes, type_ignores=[])\\n    ast.fix_missing_locations(module)\\n    namespace = {'__name__': 'recovered_original_model', '__file__': str(SOURCE), 'torch': torch, 'nn': nn, 'F': F}\\n    exec(compile(module, str(SOURCE), 'exec'), namespace)\\n    return namespace['ImageClassifierModel']\\n\\n\\ndef make_cases():\\n    generator = torch.Generator(device='cpu').manual_seed(20261202)\\n    shape = (1, 1, 32, 32)\\n    ramp = torch.linspace(-1.0, 1.0, 32, dtype=torch.float32)\\n    rows = torch.arange(32).view(32, 1)\\n    cols = torch.arange(32).view(1, 32)\\n    checker = ((rows + cols) % 2).to(torch.float32) * 2 - 1\\n    impulses = torch.zeros(shape, dtype=torch.float32)\\n    impulses[0, 0, 0, 0] = 1.0\\n    impulses[0, 0, 16, 16] = -1.0\\n    impulses[0, 0, 31, 31] = 0.5\\n    return [\\n        torch.randn(shape, generator=generator),\\n        0.01 * torch.randn(shape, generator=generator),\\n        3.0 * torch.randn(shape, generator=generator),\\n        torch.rand(shape, generator=generator),\\n        -torch.rand(shape, generator=generator),\\n        torch.zeros(shape),\\n        torch.ones(shape),\\n        -torch.ones(shape),\\n        ramp.view(1, 1, 1, 32).expand(shape).contiguous(),\\n        ramp.view(1, 1, 32, 1).expand(shape).contiguous(),\\n        checker.reshape(shape),\\n        impulses,\\n    ]\\n\\n\\ndef main():\\n    OUT.parent.mkdir(parents=True, exist_ok=True)\\n    torch.manual_seed(20261201)\\n    torch.set_default_dtype(torch.float32)\\n    model = load_original_class()().cpu().eval()\\n    cases = make_cases()\\n    # Reference outputs come exclusively from the same original PyTorch instance.\\n    with torch.no_grad():\\n        references = [model(x).detach().cpu().numpy().copy() for x in cases]\\n        program = torch.onnx.export(\\n            model, (cases[0],), dynamo=True,\\n            input_names=['x'], output_names=['y'],\\n        )\\n    if program is None:\\n        raise RuntimeError('Expected the Dynamo exporter to return an ONNXProgram')\\n    program.save(str(OUT))\\n    graph = onnx.load(str(OUT))\\n    onnx.checker.check_model(graph)\\n    initializer_names = {value.name for value in graph.graph.initializer}\\n    input_names = [value.name for value in graph.graph.input if value.name not in initializer_names]\\n    output_names = [value.name for value in graph.graph.output]\\n    if len(input_names) != 1 or len(output_names) != 1:\\n        raise RuntimeError(f'Unexpected ONNX interface: {input_names}, {output_names}')\\n    arrays = {}\\n    for index, (x, y) in enumerate(zip(cases, references)):\\n        arrays[f'case{index}:input:{input_names[0]}'] = x.detach().cpu().numpy().copy()\\n        arrays[f'case{index}:output:{output_names[0]}'] = y\\n    validation_path = OUT.with_suffix('.validation.npz')\\n    np.savez(str(validation_path), **arrays)\\n    print(f'Saved {OUT} and {validation_path}; {len(cases)} PyTorch reference cases')\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\",\n  \"changes\": [\n    \"生成最小包装入口，解决原入口硬编码输出路径、缺少验证 NPZ 和仅有一组样本的问题。\",\n    \"通过 AST 原样执行原文件中的 ImageClassifierModel 类，避免执行整个教程的模块级导出及打印逻辑。\",\n    \"保留原始模型结构和 dynamo=True 导出方式；固定初始化种子，使用 CPU/eval 同一实例生成导出图和参考输出。\",\n    \"增加12组合法样本，按实际 ONNX 输入输出名称保存 validation.npz；包装中执行 ONNX checker，数值比较交由宿主执行。\"\n  ],\n  \"known_gaps\": [\n    \"遵循只读调查约束，未执行脚本、安装依赖或验证 ONNX Runtime 数值结果。\",\n    \"仓库未提供可读的完整依赖版本锁定；安装后的 PyTorch、ONNX Script、ONNX 与 ONNX Runtime 兼容性需宿主执行确认。\",\n    \"保持教程静态输入形状，不覆盖其他 batch size 或空间尺寸；样本为合成张量，未验证真实图像任务准确率。\"\n  ]\n}",
+      "commands": [
+        {
+          "aggregatedOutput": "# -*- coding: utf-8 -*-\r\n\"\"\"\r\n`Introduction to ONNX <intro_onnx.html>`_ ||\r\n**Exporting a PyTorch model to ONNX** ||\r\n`Extending the ONNX exporter operator support <onnx_registry_tutorial.html>`_ ||\r\n`Export a model with control flow to ONNX <export_control_flow_model_to_onnx_tutorial.html>`_\r\n\r\nExport a PyTorch model to ONNX\r\n==============================\r\n\r\n**Author**: `Ti-Tai Wang <https://github.com/titaiwangms>`_, `Justin Chu <justinchu@microsoft.com>`_, `Thiago Crepaldi <https://github.com/thiagocrepaldi>`_.\r\n\r\n.. note::\r\n    Starting with PyTorch 2.5, there are two ONNX Exporter options available.\r\n    * ``torch.onnx.export(..., dynamo=True)`` is the recommended exporter that leverages ``torch.export`` and Torch FX for graph capture.\r\n    * ``torch.onnx.export`` is the legacy approach that relies on the deprecated TorchScript and is no longer recommended for use.\r\n\r\n\"\"\"\r\n\r\n###############################################################################\r\n# In the `60 Minute Blitz <https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html>`_,\r\n# we had the opportunity to learn about PyTorch at a high level and train a small neural network to classify images.\r\n# In this tutorial, we are going to expand this to describe how to convert a model defined in PyTorch into the\r\n# ONNX format using the ``torch.onnx.export(..., dynamo=True)`` ONNX exporter.\r\n#\r\n# While PyTorch is great for iterating on the development of models, the model can be deployed to production\r\n# using different formats, including `ONNX <https://onnx.ai/>`_ (Open Neural Network Exchange)!\r\n#\r\n# ONNX is a flexible open standard format for representing machine learning models which standardized representations\r\n# of machine learning allow them to be executed across a gamut of hardware platforms and runtime environments\r\n# from large-scale cloud-based supercomputers to resource-constrained edge devices, such as your web browser and phone.\r\n#\r\n# In this tutorial, we’ll learn how to:\r\n#\r\n# 1. Install the required dependencies.\r\n# 2. Author a simple image classifier model.\r\n# 3. Export the model to ONNX format.\r\n# 4. Save the ONNX model in a file.\r\n# 5. Visualize the ONNX model graph using `Netron <https://github.com/lutzroeder/netron>`_.\r\n# 6. Execute the ONNX model with `ONNX Runtime`\r\n# 7. Compare the PyTorch results with the ones from the ONNX Runtime.\r\n#\r\n# 1. Install the required dependencies\r\n# ------------------------------------\r\n# Because the ONNX exporter uses ``onnx`` and ``onnxscript`` to translate PyTorch operators into ONNX operators,\r\n# we will need to install them.\r\n#\r\n#  .. code-block:: bash\r\n#\r\n#   pip install --upgrade onnx onnxscript\r\n#\r\n# 2. Author a simple image classifier model\r\n# -----------------------------------------\r\n#\r\n# Once your environment is set up, let’s start modeling our image classifier with PyTorch,\r\n# exactly like we did in the `60 Minute Blitz <https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html>`_.\r\n#\r\n\r\nimport torch\r\nimport torch.nn as nn\r\nimport torch.nn.functional as F\r\n\r\n\r\nclass ImageClassifierModel(nn.Module):\r\n    def __init__(self):\r\n        super().__init__()\r\n        self.conv1 = nn.Conv2d(1, 6, 5)\r\n        self.conv2 = nn.Conv2d(6, 16, 5)\r\n        self.fc1 = nn.Linear(16 * 5 * 5, 120)\r\n        self.fc2 = nn.Linear(120, 84)\r\n        self.fc3 = nn.Linear(84, 10)\r\n\r\n    def forward(self, x: torch.Tensor):\r\n        x = F.max_pool2d(F.relu(self.conv1(x)), (2, 2))\r\n        x = F.max_pool2d(F.relu(self.conv2(x)), 2)\r\n        x = torch.flatten(x, 1)\r\n        x = F.relu(self.fc1(x))\r\n        x = F.relu(self.fc2(x))\r\n        x = self.fc3(x)\r\n        return x\r\n\r\n\r\n######################################################################\r\n# 3. Export the model to ONNX format\r\n# ----------------------------------\r\n#\r\n# Now that we have our model defined, we need to instantiate it and create a random 32x32 input.\r\n# Next, we can export the model to ONNX format.\r\n\r\ntorch_model = ImageClassifierModel()\r\n# Create example inputs for exporting the model. The inputs should be a tuple of tensors.\r\nexample_inputs = (torch.randn(1, 1, 32, 32),)\r\nonnx_program = torch.onnx.export(torch_model, example_inputs, dynamo=True)\r\n\r\n######################################################################\r\n# As we can see, we didn't need any code change to the model.\r\n# The resulting ONNX model is stored within ``torch.onnx.ONNXProgram`` as a binary protobuf file.\r\n#\r\n# 4. Save the ONNX model in a file\r\n# --------------------------------\r\n#\r\n# Although having the exported model loaded in memory is useful in many applications,\r\n# we can save it to disk with the following code:\r\n\r\nonnx_program.save(\"image_classifier_model.onnx\")\r\n\r\n######################################################################\r\n# You can load the ONNX file back into memory and check if it is well formed with the following code:\r\n\r\nimport onnx\r\n\r\nonnx_model = onnx.load(\"image_classifier_model.onnx\")\r\nonnx.checker.check_model(onnx_model)\r\n\r\n######################################################################\r\n# 5. Visualize the ONNX model graph using Netron\r\n# ----------------------------------------------\r\n#\r\n# Now that we have our model saved in a file, we can visualize it with `Netron <https://github.com/lutzroeder/netron>`_.\r\n# Netron can either be installed on macos, Linux or Windows computers, or run directly from the browser.\r\n# Let's try the web version by opening the following link: https://netron.app/.\r\n#\r\n# .. image:: ../../_static/img/onnx/netron_web_ui.png\r\n#   :width: 70%\r\n#   :align: center\r\n#\r\n#\r\n# Once Netron is open, we can drag and drop our ``image_classifier_model.onnx`` file into the browser or select it after\r\n# clicking the **Open model** button.\r\n#\r\n# .. image:: ../../_static/img/onnx/image_classifier_onnx_model_on_netron_web_ui.png\r\n#   :width: 50%\r\n#\r\n#\r\n# And that is it! We have successfully exported our PyTorch model to ONNX format and visualized it with Netron.\r\n#\r\n# 6. Execute the ONNX model with ONNX Runtime\r\n# -------------------------------------------\r\n#\r\n# The last step is executing the ONNX model with `ONNX Runtime`, but before we do that, let's install ONNX Runtime.\r\n#\r\n#  .. code-block:: bash\r\n#\r\n#   pip install onnxruntime\r\n#\r\n# The ONNX standard does not support all the data structure and types that PyTorch does,\r\n# so we need to adapt PyTorch input's to ONNX format before feeding it to ONNX Runtime.\r\n# In our example, the input happens to be the same, but it might have more inputs\r\n# than the original PyTorch model in more complex models.\r\n#\r\n# ONNX Runtime requires an additional step that involves converting all PyTorch tensors to Numpy (in CPU)\r\n# and wrap them on a dictionary with keys being a string with the input name as key and the numpy tensor as the value.\r\n#\r\n# Now we can create an *ONNX Runtime Inference Session*, execute the ONNX model with the processed input\r\n# and get the output. In this tutorial, ONNX Runtime is executed on CPU, but it could be executed on GPU as well.\r\n\r\nimport onnxruntime\r\n\r\nonnx_inputs = [tensor.numpy(force=True) for tensor in example_inputs]\r\nprint(f\"Input length: {len(onnx_inputs)}\")\r\nprint(f\"Sample input: {onnx_inputs}\")\r\n\r\nort_session = onnxruntime.InferenceSession(\r\n    \"./image_classifier_model.onnx\", providers=[\"CPUExecutionProvider\"]\r\n)\r\n\r\nonnxruntime_input = {input_arg.name: input_value for input_arg, input_value in zip(ort_session.get_inputs(), onnx_inputs)}\r\n\r\n# ONNX Runtime returns a list of outputs\r\nonnxruntime_outputs = ort_session.run(None, onnxruntime_input)[0]\r\n\r\n####################################################################\r\n# 7. Compare the PyTorch results with the ones from the ONNX Runtime\r\n# ------------------------------------------------------------------\r\n#\r\n# The best way to determine whether the exported model is looking good is through numerical evaluation\r\n# against PyTorch, which is our source of truth.\r\n#\r\n# For that, we need to execute the PyTorch model with the same input and compare the results with ONNX Runtime's.\r\n# Before comparing the results, we need to convert the PyTorch's output to match ONNX's format.\r\n\r\ntorch_outputs = torch_model(*example_inputs)\r\n\r\nassert len(torch_outputs) == len(onnxruntime_outputs)\r\nfor torch_output, onnxruntime_output in zip(torch_outputs, onnxruntime_outputs):\r\n    torch.testing.assert_close(torch_output, torch.tensor(onnxruntime_output))\r\n\r\nprint(\"PyTorch and ONNX Runtime output matched!\")\r\nprint(f\"Output length: {len(onnxruntime_outputs)}\")\r\nprint(f\"Sample output: {onnxruntime_outputs}\")\r\n\r\n######################################################################\r\n# Conclusion\r\n# ----------\r\n#\r\n# That is about it! We have successfully exported our PyTorch model to ONNX format,\r\n# saved the model to disk, viewed it using Netron, executed it with ONNX Runtime\r\n# and finally compared its numerical results with PyTorch's.\r\n#\r\n# Further reading\r\n# ---------------\r\n#\r\n# The list below refers to tutorials that ranges from basic examples to advanced scenarios,\r\n# not necessarily in the order they are listed.\r\n# Feel free to jump directly to specific topics of your interest or\r\n# sit tight and have fun going through all of them to learn all there is about the ONNX exporter.\r\n#\r\n# .. include:: /beginner_source/onnx/onnx_toc.txt\r\n#\r\n# .. toctree::\r\n#    :hidden:\r\n#\r\nrequirements.txt\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content beginner_source/onnx/export_simple_model_to_onnx_tutorial.py; rg --files -g '*requirements*' -g 'pyproject.toml' -g 'setup.py' -g '*environment*'\"",
+          "commandActions": [
+            {
+              "command": "Get-Content beginner_source/onnx/export_simple_model_to_onnx_tutorial.py; rg --files -g '*requirements*' -g 'pyproject.toml' -g 'setup.py' -g '*environment*'",
+              "type": "unknown"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx",
+          "durationMs": 313,
+          "exitCode": 0,
+          "id": "exec-e2c33516-ef44-4f2d-8ccf-b6c6227a2722",
+          "pluginId": null,
+          "processId": "69337",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "completed",
+          "type": "commandExecution"
+        },
+        {
+          "aggregatedOutput": ".ci/docker/requirements.txt\r\nrg: .jenkins: 系统找不到指定的文件。 (os error 2)\nrg: .github: 系统找不到指定的文件。 (os error 2)\nrg: pyproject.toml: 系统找不到指定的文件。 (os error 2)\nrg: setup.py: 系统找不到指定的文件。 (os error 2)\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content requirements.txt; rg -n 'torch[=<>]|onnxscript|onnxruntime|onnx[=<>]' .jenkins .github requirements.txt pyproject.toml setup.py\"",
+          "commandActions": [
+            {
+              "command": "Get-Content requirements.txt; rg -n 'torch[=<>]|onnxscript|onnxruntime|onnx[=<>]' .jenkins .github requirements.txt pyproject.toml setup.py",
+              "type": "unknown"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx",
+          "durationMs": 317,
+          "exitCode": 1,
+          "id": "exec-53d68645-42df-4901-a0b2-639e611d734b",
+          "pluginId": null,
+          "processId": "88202",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "failed",
+          "type": "commandExecution"
+        },
+        {
+          "aggregatedOutput": "Get-Content : �Ҳ���·����D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx\\.ci\\docker\\requirements.txt��\r\n����Ϊ��·�������ڡ�\r\n����λ�� ��:2 �ַ�: 1\r\n+ Get-Content .ci/docker/requirements.txt\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : ObjectNotFound: (D:\\Computationa...equirements.txt:String) [Get-Content], ItemNotFoundEx \r\n   ception\r\n    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand\r\n \r\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .ci/docker/requirements.txt'",
+          "commandActions": [
+            {
+              "command": "Get-Content .ci/docker/requirements.txt",
+              "name": "requirements.txt",
+              "path": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx\\.ci\\docker\\requirements.txt",
+              "type": "read"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx",
+          "durationMs": 265,
+          "exitCode": 1,
+          "id": "exec-0437335a-35e0-4af8-9d01-b9cfbe37b5df",
+          "pluginId": null,
+          "processId": "57840",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "failed",
+          "type": "commandExecution"
+        }
+      ],
+      "execution": {
+        "steps": [
+          {
+            "stage": "install",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "-m",
+              "pip",
+              "install",
+              "--disable-pip-version-check",
+              "numpy",
+              "onnx",
+              "onnxruntime",
+              "torch>=2.5",
+              "onnx",
+              "onnxscript",
+              "onnxruntime",
+              "numpy"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\install_1.log",
+            "returncode": 0
+          },
+          {
+            "stage": "export",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\recovered_export.py"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\export_1.log",
+            "returncode": 0
+          },
+          {
+            "stage": "validation",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_validation.py",
+              "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\validation_1.log",
+            "returncode": 0
+          }
+        ],
+        "verification": {
+          "onnx_checker": "passed",
+          "numerical_comparison": "passed",
+          "provider": "CPUExecutionProvider",
+          "rtol": 0.0001,
+          "atol": 1e-05,
+          "sample_count": 12,
+          "cases": [
+            {
+              "case_id": "case0",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case1",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 7.450580596923828e-09
+                }
+              ]
+            },
+            {
+              "case_id": "case10",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case11",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 3
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case2",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case3",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case4",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case5",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 0
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case6",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 7.450580596923828e-09
+                }
+              ]
+            },
+            {
+              "case_id": "case7",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case8",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.4901161193847656e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case9",
+              "inputs": [
+                {
+                  "name": "x",
+                  "shape": [
+                    1,
+                    1,
+                    32,
+                    32
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 1024
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "y",
+                  "shape": [
+                    1,
+                    10
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 7.450580596923828e-09
+                }
+              ]
+            }
+          ],
+          "scope": "仅验证所列样本上的数值一致性；不保证全部输入、分支或动态形状等价，不评估预测准确率和运行性能"
+        },
+        "onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx",
+        "sample_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.validation.npz"
+      }
+    }
+  ],
+  "result": {
+    "status": "ready",
+    "reason": "目标为 beginner_source/onnx/export_simple_model_to_onnx_tutorial.py 的原始 ImageClassifierModel：卷积 1→6→16、核大小5，两次 ReLU/最大池化，随后全连接400→120→84→10。包装从源码 AST 提取原类，不改写 forward，复用 dynamo=True 导出路线。参数来自固定种子的原模型初始化，无训练或检查点加载，未恢复训练模型的预测能力。输入保持教程的 float32 [1,1,32,32]，输出为[1,10]。12组样本包含标准正态、低幅/高幅正态、正负均匀值、零值、正负常量、横纵渐变、棋盘格和稀疏脉冲，用于比较不同数值幅度、符号及空间模式下的原 forward 与导出图；不宣称已测得分支覆盖率，不覆盖动态形状。源码说明 PyTorch 2.5 起提供此导出路线，并明确要求 onnx、onnxscript、onnxruntime；因此指定 torch>=2.5，其余不虚构版本锁定。requirements.txt 指向的 .ci/docker/requirements.txt 不存在。保留导出器默认 opset，不指定旧版本。ready 仅表示已准备执行方案，尚未安装或运行。",
+    "command": [
+      "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+      "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\recovered_export.py"
+    ],
+    "dependencies": [
+      "torch>=2.5",
+      "onnx",
+      "onnxscript",
+      "onnxruntime",
+      "numpy"
+    ],
+    "working_directory": "D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx",
+    "expected_onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx",
+    "generated_script": "import ast\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport onnx\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nROOT = Path(r'D:\\ComputationalGraphExtractor\\test_repos\\pytorch_tutorials_onnx')\nOUT = Path(r'D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx')\nSOURCE = ROOT / 'beginner_source/onnx/export_simple_model_to_onnx_tutorial.py'\nsys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(SOURCE.parent))\n\n\ndef load_original_class():\n    tree = ast.parse(SOURCE.read_text(encoding='utf-8-sig'), filename=str(SOURCE))\n    classes = [node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'ImageClassifierModel']\n    if len(classes) != 1:\n        raise RuntimeError('Expected exactly one original ImageClassifierModel definition')\n    # Execute the original class only; the tutorial module otherwise exports to a hardcoded path.\n    module = ast.Module(body=classes, type_ignores=[])\n    ast.fix_missing_locations(module)\n    namespace = {'__name__': 'recovered_original_model', '__file__': str(SOURCE), 'torch': torch, 'nn': nn, 'F': F}\n    exec(compile(module, str(SOURCE), 'exec'), namespace)\n    return namespace['ImageClassifierModel']\n\n\ndef make_cases():\n    generator = torch.Generator(device='cpu').manual_seed(20261202)\n    shape = (1, 1, 32, 32)\n    ramp = torch.linspace(-1.0, 1.0, 32, dtype=torch.float32)\n    rows = torch.arange(32).view(32, 1)\n    cols = torch.arange(32).view(1, 32)\n    checker = ((rows + cols) % 2).to(torch.float32) * 2 - 1\n    impulses = torch.zeros(shape, dtype=torch.float32)\n    impulses[0, 0, 0, 0] = 1.0\n    impulses[0, 0, 16, 16] = -1.0\n    impulses[0, 0, 31, 31] = 0.5\n    return [\n        torch.randn(shape, generator=generator),\n        0.01 * torch.randn(shape, generator=generator),\n        3.0 * torch.randn(shape, generator=generator),\n        torch.rand(shape, generator=generator),\n        -torch.rand(shape, generator=generator),\n        torch.zeros(shape),\n        torch.ones(shape),\n        -torch.ones(shape),\n        ramp.view(1, 1, 1, 32).expand(shape).contiguous(),\n        ramp.view(1, 1, 32, 1).expand(shape).contiguous(),\n        checker.reshape(shape),\n        impulses,\n    ]\n\n\ndef main():\n    OUT.parent.mkdir(parents=True, exist_ok=True)\n    torch.manual_seed(20261201)\n    torch.set_default_dtype(torch.float32)\n    model = load_original_class()().cpu().eval()\n    cases = make_cases()\n    # Reference outputs come exclusively from the same original PyTorch instance.\n    with torch.no_grad():\n        references = [model(x).detach().cpu().numpy().copy() for x in cases]\n        program = torch.onnx.export(\n            model, (cases[0],), dynamo=True,\n            input_names=['x'], output_names=['y'],\n        )\n    if program is None:\n        raise RuntimeError('Expected the Dynamo exporter to return an ONNXProgram')\n    program.save(str(OUT))\n    graph = onnx.load(str(OUT))\n    onnx.checker.check_model(graph)\n    initializer_names = {value.name for value in graph.graph.initializer}\n    input_names = [value.name for value in graph.graph.input if value.name not in initializer_names]\n    output_names = [value.name for value in graph.graph.output]\n    if len(input_names) != 1 or len(output_names) != 1:\n        raise RuntimeError(f'Unexpected ONNX interface: {input_names}, {output_names}')\n    arrays = {}\n    for index, (x, y) in enumerate(zip(cases, references)):\n        arrays[f'case{index}:input:{input_names[0]}'] = x.detach().cpu().numpy().copy()\n        arrays[f'case{index}:output:{output_names[0]}'] = y\n    validation_path = OUT.with_suffix('.validation.npz')\n    np.savez(str(validation_path), **arrays)\n    print(f'Saved {OUT} and {validation_path}; {len(cases)} PyTorch reference cases')\n\n\nif __name__ == '__main__':\n    main()\n",
+    "changes": [
+      "生成最小包装入口，解决原入口硬编码输出路径、缺少验证 NPZ 和仅有一组样本的问题。",
+      "通过 AST 原样执行原文件中的 ImageClassifierModel 类，避免执行整个教程的模块级导出及打印逻辑。",
+      "保留原始模型结构和 dynamo=True 导出方式；固定初始化种子，使用 CPU/eval 同一实例生成导出图和参考输出。",
+      "增加12组合法样本，按实际 ONNX 输入输出名称保存 validation.npz；包装中执行 ONNX checker，数值比较交由宿主执行。"
+    ],
+    "known_gaps": [
+      "遵循只读调查约束，未执行脚本、安装依赖或验证 ONNX Runtime 数值结果。",
+      "仓库未提供可读的完整依赖版本锁定；安装后的 PyTorch、ONNX Script、ONNX 与 ONNX Runtime 兼容性需宿主执行确认。",
+      "保持教程静态输入形状，不覆盖其他 batch size 或空间尺寸；样本为合成张量，未验证真实图像任务准确率。"
+    ]
+  },
+  "thread_id": "01a23018-5e9d-7f71-9380-c5fed6e06453",
+  "execution": {
+    "steps": [
+      {
+        "stage": "install",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "-m",
+          "pip",
+          "install",
+          "--disable-pip-version-check",
+          "numpy",
+          "onnx",
+          "onnxruntime",
+          "torch>=2.5",
+          "onnx",
+          "onnxscript",
+          "onnxruntime",
+          "numpy"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\install_1.log",
+        "returncode": 0
+      },
+      {
+        "stage": "export",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\recovered_export.py"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\export_1.log",
+        "returncode": 0
+      },
+      {
+        "stage": "validation",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_validation.py",
+          "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\validation_1.log",
+        "returncode": 0
+      }
+    ],
+    "verification": {
+      "onnx_checker": "passed",
+      "numerical_comparison": "passed",
+      "provider": "CPUExecutionProvider",
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "sample_count": 12,
+      "cases": [
+        {
+          "case_id": "case0",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case1",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 7.450580596923828e-09
+            }
+          ]
+        },
+        {
+          "case_id": "case10",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case11",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 3
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case2",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case3",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case4",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case5",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 0
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case6",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 7.450580596923828e-09
+            }
+          ]
+        },
+        {
+          "case_id": "case7",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case8",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.4901161193847656e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case9",
+          "inputs": [
+            {
+              "name": "x",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "nonzero_count": 1024
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "shape": [
+                1,
+                10
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 7.450580596923828e-09
+            }
+          ]
+        }
+      ],
+      "scope": "仅验证所列样本上的数值一致性；不保证全部输入、分支或动态形状等价，不评估预测准确率和运行性能"
+    },
+    "onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.onnx",
+    "sample_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261201_133110_218366\\image_classifier_model.validation.npz"
+  }
+}
