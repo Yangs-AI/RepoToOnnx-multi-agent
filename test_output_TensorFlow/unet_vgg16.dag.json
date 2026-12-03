@@ -1,0 +1,8010 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "name": "tf2onnx",
+    "depth": 0,
+    "graph_inputs": {
+      "image": {
+        "name": "image",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimParam": "unk__577"
+                },
+                {
+                  "dimParam": "unk__578"
+                },
+                {
+                  "dimValue": "3"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "graph_outputs": {
+      "Identity:0": {
+        "name": "Identity:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__579"
+                },
+                {
+                  "dimParam": "unk__580"
+                },
+                {
+                  "dimParam": "unk__581"
+                },
+                {
+                  "dimValue": "1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "graph_dataflows": {
+      "model/block1_conv1/Conv2D__6:0": {
+        "name": "model/block1_conv1/Conv2D__6:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "3"
+                },
+                {
+                  "dimParam": "unk__577"
+                },
+                {
+                  "dimParam": "unk__578"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block1_conv1/Conv2D:0": {
+        "name": "model/block1_conv1/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__0"
+                },
+                {
+                  "dimParam": "unk__1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block1_conv1/Relu:0": {
+        "name": "model/block1_conv1/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__0"
+                },
+                {
+                  "dimParam": "unk__1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block1_conv2/Conv2D:0": {
+        "name": "model/block1_conv2/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__2"
+                },
+                {
+                  "dimParam": "unk__3"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block1_conv2/Relu:0": {
+        "name": "model/block1_conv2/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__2"
+                },
+                {
+                  "dimParam": "unk__3"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block1_pool/MaxPool:0": {
+        "name": "model/block1_pool/MaxPool:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__4"
+                },
+                {
+                  "dimParam": "unk__5"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block2_conv1/Conv2D:0": {
+        "name": "model/block2_conv1/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__6"
+                },
+                {
+                  "dimParam": "unk__7"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block2_conv1/Relu:0": {
+        "name": "model/block2_conv1/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__6"
+                },
+                {
+                  "dimParam": "unk__7"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block2_conv2/Conv2D:0": {
+        "name": "model/block2_conv2/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__8"
+                },
+                {
+                  "dimParam": "unk__9"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block2_conv2/Relu:0": {
+        "name": "model/block2_conv2/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__8"
+                },
+                {
+                  "dimParam": "unk__9"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block2_pool/MaxPool:0": {
+        "name": "model/block2_pool/MaxPool:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__10"
+                },
+                {
+                  "dimParam": "unk__11"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv1/Conv2D:0": {
+        "name": "model/block3_conv1/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__12"
+                },
+                {
+                  "dimParam": "unk__13"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv1/Relu:0": {
+        "name": "model/block3_conv1/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__12"
+                },
+                {
+                  "dimParam": "unk__13"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv2/Conv2D:0": {
+        "name": "model/block3_conv2/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__14"
+                },
+                {
+                  "dimParam": "unk__15"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv2/Relu:0": {
+        "name": "model/block3_conv2/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__14"
+                },
+                {
+                  "dimParam": "unk__15"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv3/Conv2D:0": {
+        "name": "model/block3_conv3/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__16"
+                },
+                {
+                  "dimParam": "unk__17"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_conv3/Relu:0": {
+        "name": "model/block3_conv3/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__16"
+                },
+                {
+                  "dimParam": "unk__17"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block3_pool/MaxPool:0": {
+        "name": "model/block3_pool/MaxPool:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__18"
+                },
+                {
+                  "dimParam": "unk__19"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv1/Conv2D:0": {
+        "name": "model/block4_conv1/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__20"
+                },
+                {
+                  "dimParam": "unk__21"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv1/Relu:0": {
+        "name": "model/block4_conv1/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__20"
+                },
+                {
+                  "dimParam": "unk__21"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv2/Conv2D:0": {
+        "name": "model/block4_conv2/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__22"
+                },
+                {
+                  "dimParam": "unk__23"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv2/Relu:0": {
+        "name": "model/block4_conv2/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__22"
+                },
+                {
+                  "dimParam": "unk__23"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv3/Conv2D:0": {
+        "name": "model/block4_conv3/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__24"
+                },
+                {
+                  "dimParam": "unk__25"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_conv3/Relu:0": {
+        "name": "model/block4_conv3/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__24"
+                },
+                {
+                  "dimParam": "unk__25"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block4_pool/MaxPool:0": {
+        "name": "model/block4_pool/MaxPool:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__26"
+                },
+                {
+                  "dimParam": "unk__27"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv1/Conv2D:0": {
+        "name": "model/block5_conv1/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__28"
+                },
+                {
+                  "dimParam": "unk__29"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv1/Relu:0": {
+        "name": "model/block5_conv1/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__28"
+                },
+                {
+                  "dimParam": "unk__29"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv2/Conv2D:0": {
+        "name": "model/block5_conv2/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__30"
+                },
+                {
+                  "dimParam": "unk__31"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv2/Relu:0": {
+        "name": "model/block5_conv2/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__30"
+                },
+                {
+                  "dimParam": "unk__31"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv3/Conv2D:0": {
+        "name": "model/block5_conv3/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__32"
+                },
+                {
+                  "dimParam": "unk__33"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_conv3/Relu:0": {
+        "name": "model/block5_conv3/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__32"
+                },
+                {
+                  "dimParam": "unk__33"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/block5_pool/MaxPool:0": {
+        "name": "model/block5_pool/MaxPool:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__34"
+                },
+                {
+                  "dimParam": "unk__35"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/center_block1_bn/FusedBatchNormV3:0": {
+        "name": "model/center_block1_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__36"
+                },
+                {
+                  "dimParam": "unk__37"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/center_block1_relu/Relu:0": {
+        "name": "model/center_block1_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__36"
+                },
+                {
+                  "dimParam": "unk__37"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/center_block2_bn/FusedBatchNormV3:0": {
+        "name": "model/center_block2_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__38"
+                },
+                {
+                  "dimParam": "unk__39"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/center_block2_relu/Relu:0": {
+        "name": "model/center_block2_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__576"
+                },
+                {
+                  "dimValue": "512"
+                },
+                {
+                  "dimParam": "unk__38"
+                },
+                {
+                  "dimParam": "unk__39"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Shape__537:0": {
+        "name": "Shape__537:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Slice__198:0": {
+        "name": "Slice__198:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0_upsampling/Shape:0": {
+        "name": "model/decoder_stage0_upsampling/Shape:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0_upsampling/Shape__182:0": {
+        "name": "model/decoder_stage0_upsampling/Shape__182:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0_upsampling/strided_slice:0": {
+        "name": "model/decoder_stage0_upsampling/strided_slice:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0_upsampling/mul:0": {
+        "name": "model/decoder_stage0_upsampling/mul:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Cast__199:0": {
+        "name": "Cast__199:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Concat__200:0": {
+        "name": "Concat__200:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Resize__201:0": {
+        "name": "Resize__201:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimParam": "unk__41"
+                },
+                {
+                  "dimParam": "unk__42"
+                },
+                {
+                  "dimParam": "unk__43"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0_concat/concat:0": {
+        "name": "model/decoder_stage0_concat/concat:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimParam": "unk__44"
+                },
+                {
+                  "dimParam": "unk__42"
+                },
+                {
+                  "dimParam": "unk__43"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0a_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage0a_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__45"
+                },
+                {
+                  "dimParam": "unk__46"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0a_relu/Relu:0": {
+        "name": "model/decoder_stage0a_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__45"
+                },
+                {
+                  "dimParam": "unk__46"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0b_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage0b_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__47"
+                },
+                {
+                  "dimParam": "unk__48"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage0b_relu/Relu:0": {
+        "name": "model/decoder_stage0b_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__40"
+                },
+                {
+                  "dimValue": "256"
+                },
+                {
+                  "dimParam": "unk__47"
+                },
+                {
+                  "dimParam": "unk__48"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Shape__543:0": {
+        "name": "Shape__543:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Slice__253:0": {
+        "name": "Slice__253:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1_upsampling/Shape:0": {
+        "name": "model/decoder_stage1_upsampling/Shape:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1_upsampling/Shape__237:0": {
+        "name": "model/decoder_stage1_upsampling/Shape__237:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1_upsampling/strided_slice:0": {
+        "name": "model/decoder_stage1_upsampling/strided_slice:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1_upsampling/mul:0": {
+        "name": "model/decoder_stage1_upsampling/mul:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Cast__254:0": {
+        "name": "Cast__254:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Concat__255:0": {
+        "name": "Concat__255:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Resize__256:0": {
+        "name": "Resize__256:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimParam": "unk__50"
+                },
+                {
+                  "dimParam": "unk__51"
+                },
+                {
+                  "dimParam": "unk__52"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1_concat/concat:0": {
+        "name": "model/decoder_stage1_concat/concat:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimParam": "unk__53"
+                },
+                {
+                  "dimParam": "unk__51"
+                },
+                {
+                  "dimParam": "unk__52"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1a_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage1a_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__54"
+                },
+                {
+                  "dimParam": "unk__55"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1a_relu/Relu:0": {
+        "name": "model/decoder_stage1a_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__54"
+                },
+                {
+                  "dimParam": "unk__55"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1b_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage1b_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__56"
+                },
+                {
+                  "dimParam": "unk__57"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage1b_relu/Relu:0": {
+        "name": "model/decoder_stage1b_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__49"
+                },
+                {
+                  "dimValue": "128"
+                },
+                {
+                  "dimParam": "unk__56"
+                },
+                {
+                  "dimParam": "unk__57"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Shape__549:0": {
+        "name": "Shape__549:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Slice__308:0": {
+        "name": "Slice__308:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2_upsampling/Shape:0": {
+        "name": "model/decoder_stage2_upsampling/Shape:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2_upsampling/Shape__292:0": {
+        "name": "model/decoder_stage2_upsampling/Shape__292:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2_upsampling/strided_slice:0": {
+        "name": "model/decoder_stage2_upsampling/strided_slice:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2_upsampling/mul:0": {
+        "name": "model/decoder_stage2_upsampling/mul:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Cast__309:0": {
+        "name": "Cast__309:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Concat__310:0": {
+        "name": "Concat__310:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Resize__311:0": {
+        "name": "Resize__311:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimParam": "unk__59"
+                },
+                {
+                  "dimParam": "unk__60"
+                },
+                {
+                  "dimParam": "unk__61"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2_concat/concat:0": {
+        "name": "model/decoder_stage2_concat/concat:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimParam": "unk__62"
+                },
+                {
+                  "dimParam": "unk__60"
+                },
+                {
+                  "dimParam": "unk__61"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2a_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage2a_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__63"
+                },
+                {
+                  "dimParam": "unk__64"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2a_relu/Relu:0": {
+        "name": "model/decoder_stage2a_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__63"
+                },
+                {
+                  "dimParam": "unk__64"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2b_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage2b_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__65"
+                },
+                {
+                  "dimParam": "unk__66"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage2b_relu/Relu:0": {
+        "name": "model/decoder_stage2b_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__58"
+                },
+                {
+                  "dimValue": "64"
+                },
+                {
+                  "dimParam": "unk__65"
+                },
+                {
+                  "dimParam": "unk__66"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Shape__555:0": {
+        "name": "Shape__555:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Slice__363:0": {
+        "name": "Slice__363:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3_upsampling/Shape:0": {
+        "name": "model/decoder_stage3_upsampling/Shape:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3_upsampling/Shape__347:0": {
+        "name": "model/decoder_stage3_upsampling/Shape__347:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3_upsampling/strided_slice:0": {
+        "name": "model/decoder_stage3_upsampling/strided_slice:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3_upsampling/mul:0": {
+        "name": "model/decoder_stage3_upsampling/mul:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Cast__364:0": {
+        "name": "Cast__364:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Concat__365:0": {
+        "name": "Concat__365:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Resize__366:0": {
+        "name": "Resize__366:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimParam": "unk__68"
+                },
+                {
+                  "dimParam": "unk__69"
+                },
+                {
+                  "dimParam": "unk__70"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3_concat/concat:0": {
+        "name": "model/decoder_stage3_concat/concat:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimParam": "unk__71"
+                },
+                {
+                  "dimParam": "unk__69"
+                },
+                {
+                  "dimParam": "unk__70"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3a_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage3a_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimValue": "32"
+                },
+                {
+                  "dimParam": "unk__72"
+                },
+                {
+                  "dimParam": "unk__73"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3a_relu/Relu:0": {
+        "name": "model/decoder_stage3a_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimValue": "32"
+                },
+                {
+                  "dimParam": "unk__72"
+                },
+                {
+                  "dimParam": "unk__73"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3b_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage3b_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimValue": "32"
+                },
+                {
+                  "dimParam": "unk__74"
+                },
+                {
+                  "dimParam": "unk__75"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage3b_relu/Relu:0": {
+        "name": "model/decoder_stage3b_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__67"
+                },
+                {
+                  "dimValue": "32"
+                },
+                {
+                  "dimParam": "unk__74"
+                },
+                {
+                  "dimParam": "unk__75"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Shape__414:0": {
+        "name": "Shape__414:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Slice__418:0": {
+        "name": "Slice__418:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4_upsampling/Shape:0": {
+        "name": "model/decoder_stage4_upsampling/Shape:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4_upsampling/Shape__402:0": {
+        "name": "model/decoder_stage4_upsampling/Shape__402:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4_upsampling/strided_slice:0": {
+        "name": "model/decoder_stage4_upsampling/strided_slice:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4_upsampling/mul:0": {
+        "name": "model/decoder_stage4_upsampling/mul:0",
+        "type": {
+          "tensorType": {
+            "elemType": 6,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Cast__419:0": {
+        "name": "Cast__419:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Concat__420:0": {
+        "name": "Concat__420:0",
+        "type": {
+          "tensorType": {
+            "elemType": 7,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "4"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Resize__421:0": {
+        "name": "Resize__421:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimParam": "unk__77"
+                },
+                {
+                  "dimParam": "unk__78"
+                },
+                {
+                  "dimParam": "unk__79"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4a_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage4a_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "16"
+                },
+                {
+                  "dimParam": "unk__80"
+                },
+                {
+                  "dimParam": "unk__81"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4a_relu/Relu:0": {
+        "name": "model/decoder_stage4a_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "16"
+                },
+                {
+                  "dimParam": "unk__80"
+                },
+                {
+                  "dimParam": "unk__81"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4b_bn/FusedBatchNormV3:0": {
+        "name": "model/decoder_stage4b_bn/FusedBatchNormV3:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "16"
+                },
+                {
+                  "dimParam": "unk__82"
+                },
+                {
+                  "dimParam": "unk__83"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/decoder_stage4b_relu/Relu:0": {
+        "name": "model/decoder_stage4b_relu/Relu:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "16"
+                },
+                {
+                  "dimParam": "unk__82"
+                },
+                {
+                  "dimParam": "unk__83"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/final_conv/Conv2D:0": {
+        "name": "model/final_conv/Conv2D:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "1"
+                },
+                {
+                  "dimParam": "unk__84"
+                },
+                {
+                  "dimParam": "unk__85"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/sigmoid/Sigmoid:0": {
+        "name": "model/sigmoid/Sigmoid:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimParam": "unk__76"
+                },
+                {
+                  "dimValue": "1"
+                },
+                {
+                  "dimParam": "unk__84"
+                },
+                {
+                  "dimParam": "unk__85"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "model/final_conv/Conv2D__461:0": {
+        "name": "model/final_conv/Conv2D__461:0",
+        "type": {
+          "tensorType": {
+            "elemType": 1,
+            "shape": {
+              "dim": [
+                {
+                  "dimValue": "1"
+                },
+                {
+                  "dimParam": "unk__86"
+                },
+                {
+                  "dimParam": "unk__84"
+                },
+                {
+                  "dimParam": "unk__85"
+                },
+                {
+                  "dimValue": "1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "graph_initializers": {
+      "roi__351": {
+        "name": "roi__351",
+        "data_type": 1,
+        "dims": [
+          0
+        ]
+      },
+      "model/final_conv/Conv2D__461_shape__575": {
+        "name": "model/final_conv/Conv2D__461_shape__575",
+        "data_type": 7,
+        "dims": [
+          5
+        ]
+      },
+      "model/final_conv/Conv2D/ReadVariableOp:0": {
+        "name": "model/final_conv/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          1,
+          16,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage4b_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage4b_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          16,
+          16,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage4b_conv/Conv2D_bias_fused_bn": {
+        "name": "model/decoder_stage4b_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          16
+        ]
+      },
+      "model/decoder_stage4a_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage4a_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          16,
+          32,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage3b_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage3b_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          32,
+          32,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage3b_conv/Conv2D_bias_fused_bn": {
+        "name": "model/decoder_stage3b_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          32
+        ]
+      },
+      "model/decoder_stage3a_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage3a_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          32,
+          192,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage2b_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage2b_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage2b_conv/Conv2D_bias_fused_bn": {
+        "name": "model/decoder_stage2b_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          64
+        ]
+      },
+      "model/decoder_stage2a_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage2a_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          64,
+          384,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage1b_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage1b_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage1b_conv/Conv2D_bias_fused_bn": {
+        "name": "model/decoder_stage1b_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          128
+        ]
+      },
+      "model/decoder_stage1a_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage1a_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          128,
+          768,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage1_upsampling/Const:0": {
+        "name": "model/decoder_stage1_upsampling/Const:0",
+        "data_type": 6,
+        "dims": [
+          2
+        ]
+      },
+      "model/decoder_stage0b_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage0b_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage0a_conv/Conv2D_weights_fused_bn": {
+        "name": "model/decoder_stage0a_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          256,
+          1024,
+          3,
+          3
+        ]
+      },
+      "model/decoder_stage0a_conv/Conv2D_bias_fused_bn": {
+        "name": "model/decoder_stage0a_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          256
+        ]
+      },
+      "model/center_block2_conv/Conv2D_weights_fused_bn": {
+        "name": "model/center_block2_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/center_block1_conv/Conv2D_weights_fused_bn": {
+        "name": "model/center_block1_conv/Conv2D_weights_fused_bn",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/center_block1_conv/Conv2D_bias_fused_bn": {
+        "name": "model/center_block1_conv/Conv2D_bias_fused_bn",
+        "data_type": 1,
+        "dims": [
+          512
+        ]
+      },
+      "model/block5_conv3/Conv2D/ReadVariableOp:0": {
+        "name": "model/block5_conv3/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/block5_conv2/Conv2D/ReadVariableOp:0": {
+        "name": "model/block5_conv2/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/block5_conv1/Conv2D/ReadVariableOp:0": {
+        "name": "model/block5_conv1/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/block4_conv3/Conv2D/ReadVariableOp:0": {
+        "name": "model/block4_conv3/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/block4_conv2/Conv2D/ReadVariableOp:0": {
+        "name": "model/block4_conv2/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "model/block4_conv1/Conv2D/ReadVariableOp:0": {
+        "name": "model/block4_conv1/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          512,
+          256,
+          3,
+          3
+        ]
+      },
+      "model/block3_conv3/Conv2D/ReadVariableOp:0": {
+        "name": "model/block3_conv3/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "model/block3_conv2/Conv2D/ReadVariableOp:0": {
+        "name": "model/block3_conv2/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "model/block3_conv1/Conv2D/ReadVariableOp:0": {
+        "name": "model/block3_conv1/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          256,
+          128,
+          3,
+          3
+        ]
+      },
+      "model/block2_conv2/Conv2D/ReadVariableOp:0": {
+        "name": "model/block2_conv2/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "model/block2_conv1/Conv2D/ReadVariableOp:0": {
+        "name": "model/block2_conv1/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          128,
+          64,
+          3,
+          3
+        ]
+      },
+      "model/block1_conv2/Conv2D/ReadVariableOp:0": {
+        "name": "model/block1_conv2/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      "model/block1_conv1/Conv2D/ReadVariableOp:0": {
+        "name": "model/block1_conv1/Conv2D/ReadVariableOp:0",
+        "data_type": 1,
+        "dims": [
+          64,
+          3,
+          3,
+          3
+        ]
+      },
+      "const_zero__246": {
+        "name": "const_zero__246",
+        "data_type": 7,
+        "dims": [
+          1
+        ]
+      },
+      "const_two__192": {
+        "name": "const_two__192",
+        "data_type": 7,
+        "dims": [
+          1
+        ]
+      },
+      "const_starts__293": {
+        "name": "const_starts__293",
+        "data_type": 7,
+        "dims": [
+          1
+        ]
+      },
+      "const_ends__239": {
+        "name": "const_ends__239",
+        "data_type": 7,
+        "dims": [
+          1
+        ]
+      },
+      "Const__547": {
+        "name": "Const__547",
+        "data_type": 6,
+        "dims": [
+          4
+        ]
+      }
+    },
+    "ir_version": 8,
+    "opset_import": {
+      "": 18,
+      "ai.onnx.ml": 2
+    },
+    "tensor_values_included": false
+  },
+  "nodes": [
+    {
+      "node_type": "input",
+      "node_name": "image",
+      "node_attr": {},
+      "id": "input-0"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_conv1/Conv2D__6",
+      "node_attr": {
+        "op_type": "Transpose",
+        "domain": "",
+        "operands": [
+          "image"
+        ],
+        "results": [
+          "model/block1_conv1/Conv2D__6:0"
+        ],
+        "attributes": {
+          "perm": {
+            "type": 7,
+            "value": {
+              "name": "perm",
+              "ints": [
+                "0",
+                "3",
+                "1",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-0"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_conv1/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block1_conv1/Conv2D__6:0",
+          "model/block1_conv1/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block1_conv1/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-1"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_conv1/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block1_conv1/Conv2D:0"
+        ],
+        "results": [
+          "model/block1_conv1/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-2"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_conv2/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block1_conv1/Relu:0",
+          "model/block1_conv2/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block1_conv2/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-3"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_conv2/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block1_conv2/Conv2D:0"
+        ],
+        "results": [
+          "model/block1_conv2/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-4"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block1_pool/MaxPool",
+      "node_attr": {
+        "op_type": "MaxPool",
+        "domain": "",
+        "operands": [
+          "model/block1_conv2/Relu:0"
+        ],
+        "results": [
+          "model/block1_pool/MaxPool:0"
+        ],
+        "attributes": {
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-5"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block2_conv1/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block1_pool/MaxPool:0",
+          "model/block2_conv1/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block2_conv1/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-6"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block2_conv1/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block2_conv1/Conv2D:0"
+        ],
+        "results": [
+          "model/block2_conv1/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-7"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block2_conv2/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block2_conv1/Relu:0",
+          "model/block2_conv2/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block2_conv2/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-8"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block2_conv2/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block2_conv2/Conv2D:0"
+        ],
+        "results": [
+          "model/block2_conv2/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-9"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block2_pool/MaxPool",
+      "node_attr": {
+        "op_type": "MaxPool",
+        "domain": "",
+        "operands": [
+          "model/block2_conv2/Relu:0"
+        ],
+        "results": [
+          "model/block2_pool/MaxPool:0"
+        ],
+        "attributes": {
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-10"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv1/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block2_pool/MaxPool:0",
+          "model/block3_conv1/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block3_conv1/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-11"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv1/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block3_conv1/Conv2D:0"
+        ],
+        "results": [
+          "model/block3_conv1/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-12"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv2/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block3_conv1/Relu:0",
+          "model/block3_conv2/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block3_conv2/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-13"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv2/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block3_conv2/Conv2D:0"
+        ],
+        "results": [
+          "model/block3_conv2/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-14"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv3/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block3_conv2/Relu:0",
+          "model/block3_conv3/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block3_conv3/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-15"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_conv3/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block3_conv3/Conv2D:0"
+        ],
+        "results": [
+          "model/block3_conv3/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-16"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block3_pool/MaxPool",
+      "node_attr": {
+        "op_type": "MaxPool",
+        "domain": "",
+        "operands": [
+          "model/block3_conv3/Relu:0"
+        ],
+        "results": [
+          "model/block3_pool/MaxPool:0"
+        ],
+        "attributes": {
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-17"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv1/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block3_pool/MaxPool:0",
+          "model/block4_conv1/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block4_conv1/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-18"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv1/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block4_conv1/Conv2D:0"
+        ],
+        "results": [
+          "model/block4_conv1/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-19"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv2/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block4_conv1/Relu:0",
+          "model/block4_conv2/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block4_conv2/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-20"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv2/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block4_conv2/Conv2D:0"
+        ],
+        "results": [
+          "model/block4_conv2/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-21"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv3/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block4_conv2/Relu:0",
+          "model/block4_conv3/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block4_conv3/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-22"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_conv3/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block4_conv3/Conv2D:0"
+        ],
+        "results": [
+          "model/block4_conv3/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-23"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block4_pool/MaxPool",
+      "node_attr": {
+        "op_type": "MaxPool",
+        "domain": "",
+        "operands": [
+          "model/block4_conv3/Relu:0"
+        ],
+        "results": [
+          "model/block4_pool/MaxPool:0"
+        ],
+        "attributes": {
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-24"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv1/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block4_pool/MaxPool:0",
+          "model/block5_conv1/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block5_conv1/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-25"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv1/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block5_conv1/Conv2D:0"
+        ],
+        "results": [
+          "model/block5_conv1/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-26"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv2/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block5_conv1/Relu:0",
+          "model/block5_conv2/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block5_conv2/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-27"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv2/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block5_conv2/Conv2D:0"
+        ],
+        "results": [
+          "model/block5_conv2/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-28"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv3/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block5_conv2/Relu:0",
+          "model/block5_conv3/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/block5_conv3/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-29"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_conv3/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/block5_conv3/Conv2D:0"
+        ],
+        "results": [
+          "model/block5_conv3/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-30"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/block5_pool/MaxPool",
+      "node_attr": {
+        "op_type": "MaxPool",
+        "domain": "",
+        "operands": [
+          "model/block5_conv3/Relu:0"
+        ],
+        "results": [
+          "model/block5_pool/MaxPool:0"
+        ],
+        "attributes": {
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "2",
+                "2"
+              ],
+              "type": "INTS"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-31"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/center_block1_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/block5_pool/MaxPool:0",
+          "model/center_block1_conv/Conv2D_weights_fused_bn",
+          "model/center_block1_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/center_block1_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-32"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/center_block1_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/center_block1_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/center_block1_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-33"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/center_block2_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/center_block1_relu/Relu:0",
+          "model/center_block2_conv/Conv2D_weights_fused_bn",
+          "model/center_block1_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/center_block2_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-34"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/center_block2_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/center_block2_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/center_block2_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-35"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Shape__537",
+      "node_attr": {
+        "op_type": "Shape",
+        "domain": "",
+        "operands": [
+          "model/center_block2_relu/Relu:0"
+        ],
+        "results": [
+          "Shape__537:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-36"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Slice__198",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "Shape__537:0",
+          "const_zero__246",
+          "const_two__192"
+        ],
+        "results": [
+          "Slice__198:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-37"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Gather__542",
+      "node_attr": {
+        "op_type": "Gather",
+        "domain": "",
+        "operands": [
+          "Shape__537:0",
+          "Const__547"
+        ],
+        "results": [
+          "model/decoder_stage0_upsampling/Shape:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-38"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0_upsampling/Shape__182",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0_upsampling/Shape:0"
+        ],
+        "results": [
+          "model/decoder_stage0_upsampling/Shape__182:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "6",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-39"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0_upsampling/strided_slice",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0_upsampling/Shape__182:0",
+          "const_starts__293",
+          "const_ends__239",
+          "const_zero__246"
+        ],
+        "results": [
+          "model/decoder_stage0_upsampling/strided_slice:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-40"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0_upsampling/mul",
+      "node_attr": {
+        "op_type": "Mul",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0_upsampling/strided_slice:0",
+          "model/decoder_stage1_upsampling/Const:0"
+        ],
+        "results": [
+          "model/decoder_stage0_upsampling/mul:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-41"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Cast__199",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0_upsampling/mul:0"
+        ],
+        "results": [
+          "Cast__199:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "7",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-42"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Concat__200",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Slice__198:0",
+          "Cast__199:0"
+        ],
+        "results": [
+          "Concat__200:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "0",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-43"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Resize__201",
+      "node_attr": {
+        "op_type": "Resize",
+        "domain": "",
+        "operands": [
+          "model/center_block2_relu/Relu:0",
+          "roi__351",
+          "roi__351",
+          "Concat__200:0"
+        ],
+        "results": [
+          "Resize__201:0"
+        ],
+        "attributes": {
+          "coordinate_transformation_mode": {
+            "type": 3,
+            "value": {
+              "name": "coordinate_transformation_mode",
+              "s": "dGZfaGFsZl9waXhlbF9mb3Jfbm4=",
+              "type": "STRING"
+            }
+          },
+          "exclude_outside": {
+            "type": 2,
+            "value": {
+              "name": "exclude_outside",
+              "i": "0",
+              "type": "INT"
+            }
+          },
+          "mode": {
+            "type": 3,
+            "value": {
+              "name": "mode",
+              "s": "bmVhcmVzdA==",
+              "type": "STRING"
+            }
+          },
+          "nearest_mode": {
+            "type": 3,
+            "value": {
+              "name": "nearest_mode",
+              "s": "Zmxvb3I=",
+              "type": "STRING"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-44"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0_concat/concat",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Resize__201:0",
+          "model/block5_conv3/Relu:0"
+        ],
+        "results": [
+          "model/decoder_stage0_concat/concat:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-45"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0a_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0_concat/concat:0",
+          "model/decoder_stage0a_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage0a_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage0a_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-46"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0a_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0a_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage0a_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-47"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0b_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0a_relu/Relu:0",
+          "model/decoder_stage0b_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage0a_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage0b_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-48"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage0b_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0b_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage0b_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-49"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Shape__543",
+      "node_attr": {
+        "op_type": "Shape",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0b_relu/Relu:0"
+        ],
+        "results": [
+          "Shape__543:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-50"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Slice__253",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "Shape__543:0",
+          "const_zero__246",
+          "const_two__192"
+        ],
+        "results": [
+          "Slice__253:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-51"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Gather__548",
+      "node_attr": {
+        "op_type": "Gather",
+        "domain": "",
+        "operands": [
+          "Shape__543:0",
+          "Const__547"
+        ],
+        "results": [
+          "model/decoder_stage1_upsampling/Shape:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-52"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1_upsampling/Shape__237",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1_upsampling/Shape:0"
+        ],
+        "results": [
+          "model/decoder_stage1_upsampling/Shape__237:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "6",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-53"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1_upsampling/strided_slice",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1_upsampling/Shape__237:0",
+          "const_starts__293",
+          "const_ends__239",
+          "const_zero__246"
+        ],
+        "results": [
+          "model/decoder_stage1_upsampling/strided_slice:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-54"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1_upsampling/mul",
+      "node_attr": {
+        "op_type": "Mul",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1_upsampling/strided_slice:0",
+          "model/decoder_stage1_upsampling/Const:0"
+        ],
+        "results": [
+          "model/decoder_stage1_upsampling/mul:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-55"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Cast__254",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1_upsampling/mul:0"
+        ],
+        "results": [
+          "Cast__254:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "7",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-56"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Concat__255",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Slice__253:0",
+          "Cast__254:0"
+        ],
+        "results": [
+          "Concat__255:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "0",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-57"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Resize__256",
+      "node_attr": {
+        "op_type": "Resize",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage0b_relu/Relu:0",
+          "roi__351",
+          "roi__351",
+          "Concat__255:0"
+        ],
+        "results": [
+          "Resize__256:0"
+        ],
+        "attributes": {
+          "coordinate_transformation_mode": {
+            "type": 3,
+            "value": {
+              "name": "coordinate_transformation_mode",
+              "s": "dGZfaGFsZl9waXhlbF9mb3Jfbm4=",
+              "type": "STRING"
+            }
+          },
+          "exclude_outside": {
+            "type": 2,
+            "value": {
+              "name": "exclude_outside",
+              "i": "0",
+              "type": "INT"
+            }
+          },
+          "mode": {
+            "type": 3,
+            "value": {
+              "name": "mode",
+              "s": "bmVhcmVzdA==",
+              "type": "STRING"
+            }
+          },
+          "nearest_mode": {
+            "type": 3,
+            "value": {
+              "name": "nearest_mode",
+              "s": "Zmxvb3I=",
+              "type": "STRING"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-58"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1_concat/concat",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Resize__256:0",
+          "model/block4_conv3/Relu:0"
+        ],
+        "results": [
+          "model/decoder_stage1_concat/concat:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-59"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1a_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1_concat/concat:0",
+          "model/decoder_stage1a_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage1b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage1a_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-60"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1a_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1a_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage1a_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-61"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1b_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1a_relu/Relu:0",
+          "model/decoder_stage1b_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage1b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage1b_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-62"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage1b_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1b_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage1b_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-63"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Shape__549",
+      "node_attr": {
+        "op_type": "Shape",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1b_relu/Relu:0"
+        ],
+        "results": [
+          "Shape__549:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-64"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Slice__308",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "Shape__549:0",
+          "const_zero__246",
+          "const_two__192"
+        ],
+        "results": [
+          "Slice__308:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-65"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Gather__554",
+      "node_attr": {
+        "op_type": "Gather",
+        "domain": "",
+        "operands": [
+          "Shape__549:0",
+          "Const__547"
+        ],
+        "results": [
+          "model/decoder_stage2_upsampling/Shape:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-66"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2_upsampling/Shape__292",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2_upsampling/Shape:0"
+        ],
+        "results": [
+          "model/decoder_stage2_upsampling/Shape__292:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "6",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-67"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2_upsampling/strided_slice",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2_upsampling/Shape__292:0",
+          "const_starts__293",
+          "const_ends__239",
+          "const_zero__246"
+        ],
+        "results": [
+          "model/decoder_stage2_upsampling/strided_slice:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-68"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2_upsampling/mul",
+      "node_attr": {
+        "op_type": "Mul",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2_upsampling/strided_slice:0",
+          "model/decoder_stage1_upsampling/Const:0"
+        ],
+        "results": [
+          "model/decoder_stage2_upsampling/mul:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-69"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Cast__309",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2_upsampling/mul:0"
+        ],
+        "results": [
+          "Cast__309:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "7",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-70"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Concat__310",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Slice__308:0",
+          "Cast__309:0"
+        ],
+        "results": [
+          "Concat__310:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "0",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-71"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Resize__311",
+      "node_attr": {
+        "op_type": "Resize",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage1b_relu/Relu:0",
+          "roi__351",
+          "roi__351",
+          "Concat__310:0"
+        ],
+        "results": [
+          "Resize__311:0"
+        ],
+        "attributes": {
+          "coordinate_transformation_mode": {
+            "type": 3,
+            "value": {
+              "name": "coordinate_transformation_mode",
+              "s": "dGZfaGFsZl9waXhlbF9mb3Jfbm4=",
+              "type": "STRING"
+            }
+          },
+          "exclude_outside": {
+            "type": 2,
+            "value": {
+              "name": "exclude_outside",
+              "i": "0",
+              "type": "INT"
+            }
+          },
+          "mode": {
+            "type": 3,
+            "value": {
+              "name": "mode",
+              "s": "bmVhcmVzdA==",
+              "type": "STRING"
+            }
+          },
+          "nearest_mode": {
+            "type": 3,
+            "value": {
+              "name": "nearest_mode",
+              "s": "Zmxvb3I=",
+              "type": "STRING"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-72"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2_concat/concat",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Resize__311:0",
+          "model/block3_conv3/Relu:0"
+        ],
+        "results": [
+          "model/decoder_stage2_concat/concat:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-73"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2a_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2_concat/concat:0",
+          "model/decoder_stage2a_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage2b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage2a_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-74"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2a_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2a_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage2a_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-75"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2b_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2a_relu/Relu:0",
+          "model/decoder_stage2b_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage2b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage2b_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-76"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage2b_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2b_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage2b_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-77"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Shape__555",
+      "node_attr": {
+        "op_type": "Shape",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2b_relu/Relu:0"
+        ],
+        "results": [
+          "Shape__555:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-78"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Slice__363",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "Shape__555:0",
+          "const_zero__246",
+          "const_two__192"
+        ],
+        "results": [
+          "Slice__363:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-79"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Gather__560",
+      "node_attr": {
+        "op_type": "Gather",
+        "domain": "",
+        "operands": [
+          "Shape__555:0",
+          "Const__547"
+        ],
+        "results": [
+          "model/decoder_stage3_upsampling/Shape:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-80"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3_upsampling/Shape__347",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3_upsampling/Shape:0"
+        ],
+        "results": [
+          "model/decoder_stage3_upsampling/Shape__347:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "6",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-81"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3_upsampling/strided_slice",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3_upsampling/Shape__347:0",
+          "const_starts__293",
+          "const_ends__239",
+          "const_zero__246"
+        ],
+        "results": [
+          "model/decoder_stage3_upsampling/strided_slice:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-82"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3_upsampling/mul",
+      "node_attr": {
+        "op_type": "Mul",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3_upsampling/strided_slice:0",
+          "model/decoder_stage1_upsampling/Const:0"
+        ],
+        "results": [
+          "model/decoder_stage3_upsampling/mul:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-83"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Cast__364",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3_upsampling/mul:0"
+        ],
+        "results": [
+          "Cast__364:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "7",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-84"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Concat__365",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Slice__363:0",
+          "Cast__364:0"
+        ],
+        "results": [
+          "Concat__365:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "0",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-85"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Resize__366",
+      "node_attr": {
+        "op_type": "Resize",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage2b_relu/Relu:0",
+          "roi__351",
+          "roi__351",
+          "Concat__365:0"
+        ],
+        "results": [
+          "Resize__366:0"
+        ],
+        "attributes": {
+          "coordinate_transformation_mode": {
+            "type": 3,
+            "value": {
+              "name": "coordinate_transformation_mode",
+              "s": "dGZfaGFsZl9waXhlbF9mb3Jfbm4=",
+              "type": "STRING"
+            }
+          },
+          "exclude_outside": {
+            "type": 2,
+            "value": {
+              "name": "exclude_outside",
+              "i": "0",
+              "type": "INT"
+            }
+          },
+          "mode": {
+            "type": 3,
+            "value": {
+              "name": "mode",
+              "s": "bmVhcmVzdA==",
+              "type": "STRING"
+            }
+          },
+          "nearest_mode": {
+            "type": 3,
+            "value": {
+              "name": "nearest_mode",
+              "s": "Zmxvb3I=",
+              "type": "STRING"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-86"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3_concat/concat",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Resize__366:0",
+          "model/block2_conv2/Relu:0"
+        ],
+        "results": [
+          "model/decoder_stage3_concat/concat:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-87"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3a_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3_concat/concat:0",
+          "model/decoder_stage3a_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage3b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage3a_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-88"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3a_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3a_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage3a_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-89"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3b_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3a_relu/Relu:0",
+          "model/decoder_stage3b_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage3b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage3b_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-90"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage3b_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3b_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage3b_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-91"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Shape__414",
+      "node_attr": {
+        "op_type": "Shape",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3b_relu/Relu:0"
+        ],
+        "results": [
+          "Shape__414:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-92"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Slice__418",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "Shape__414:0",
+          "const_zero__246",
+          "const_two__192"
+        ],
+        "results": [
+          "Slice__418:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-93"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Gather__566",
+      "node_attr": {
+        "op_type": "Gather",
+        "domain": "",
+        "operands": [
+          "Shape__414:0",
+          "Const__547"
+        ],
+        "results": [
+          "model/decoder_stage4_upsampling/Shape:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-94"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4_upsampling/Shape__402",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4_upsampling/Shape:0"
+        ],
+        "results": [
+          "model/decoder_stage4_upsampling/Shape__402:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "6",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-95"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4_upsampling/strided_slice",
+      "node_attr": {
+        "op_type": "Slice",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4_upsampling/Shape__402:0",
+          "const_starts__293",
+          "const_ends__239",
+          "const_zero__246"
+        ],
+        "results": [
+          "model/decoder_stage4_upsampling/strided_slice:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-96"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4_upsampling/mul",
+      "node_attr": {
+        "op_type": "Mul",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4_upsampling/strided_slice:0",
+          "model/decoder_stage1_upsampling/Const:0"
+        ],
+        "results": [
+          "model/decoder_stage4_upsampling/mul:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-97"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Cast__419",
+      "node_attr": {
+        "op_type": "Cast",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4_upsampling/mul:0"
+        ],
+        "results": [
+          "Cast__419:0"
+        ],
+        "attributes": {
+          "to": {
+            "type": 2,
+            "value": {
+              "name": "to",
+              "i": "7",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-98"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Concat__420",
+      "node_attr": {
+        "op_type": "Concat",
+        "domain": "",
+        "operands": [
+          "Slice__418:0",
+          "Cast__419:0"
+        ],
+        "results": [
+          "Concat__420:0"
+        ],
+        "attributes": {
+          "axis": {
+            "type": 2,
+            "value": {
+              "name": "axis",
+              "i": "0",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-99"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Resize__421",
+      "node_attr": {
+        "op_type": "Resize",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage3b_relu/Relu:0",
+          "roi__351",
+          "roi__351",
+          "Concat__420:0"
+        ],
+        "results": [
+          "Resize__421:0"
+        ],
+        "attributes": {
+          "coordinate_transformation_mode": {
+            "type": 3,
+            "value": {
+              "name": "coordinate_transformation_mode",
+              "s": "dGZfaGFsZl9waXhlbF9mb3Jfbm4=",
+              "type": "STRING"
+            }
+          },
+          "exclude_outside": {
+            "type": 2,
+            "value": {
+              "name": "exclude_outside",
+              "i": "0",
+              "type": "INT"
+            }
+          },
+          "mode": {
+            "type": 3,
+            "value": {
+              "name": "mode",
+              "s": "bmVhcmVzdA==",
+              "type": "STRING"
+            }
+          },
+          "nearest_mode": {
+            "type": 3,
+            "value": {
+              "name": "nearest_mode",
+              "s": "Zmxvb3I=",
+              "type": "STRING"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-100"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4a_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "Resize__421:0",
+          "model/decoder_stage4a_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage4b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage4a_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-101"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4a_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4a_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage4a_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-102"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4b_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4a_relu/Relu:0",
+          "model/decoder_stage4b_conv/Conv2D_weights_fused_bn",
+          "model/decoder_stage4b_conv/Conv2D_bias_fused_bn"
+        ],
+        "results": [
+          "model/decoder_stage4b_bn/FusedBatchNormV3:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-103"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/decoder_stage4b_relu/Relu",
+      "node_attr": {
+        "op_type": "Relu",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4b_bn/FusedBatchNormV3:0"
+        ],
+        "results": [
+          "model/decoder_stage4b_relu/Relu:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-104"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/final_conv/Conv2D",
+      "node_attr": {
+        "op_type": "Conv",
+        "domain": "",
+        "operands": [
+          "model/decoder_stage4b_relu/Relu:0",
+          "model/final_conv/Conv2D/ReadVariableOp:0"
+        ],
+        "results": [
+          "model/final_conv/Conv2D:0"
+        ],
+        "attributes": {
+          "dilations": {
+            "type": 7,
+            "value": {
+              "name": "dilations",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "strides": {
+            "type": 7,
+            "value": {
+              "name": "strides",
+              "ints": [
+                "1",
+                "1"
+              ],
+              "type": "INTS"
+            }
+          },
+          "kernel_shape": {
+            "type": 7,
+            "value": {
+              "name": "kernel_shape",
+              "ints": [
+                "3",
+                "3"
+              ],
+              "type": "INTS"
+            }
+          },
+          "auto_pad": {
+            "type": 3,
+            "value": {
+              "name": "auto_pad",
+              "s": "U0FNRV9VUFBFUg==",
+              "type": "STRING"
+            }
+          },
+          "group": {
+            "type": 2,
+            "value": {
+              "name": "group",
+              "i": "1",
+              "type": "INT"
+            }
+          }
+        },
+        "captures": []
+      },
+      "id": "operator-105"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/sigmoid/Sigmoid",
+      "node_attr": {
+        "op_type": "Sigmoid",
+        "domain": "",
+        "operands": [
+          "model/final_conv/Conv2D:0"
+        ],
+        "results": [
+          "model/sigmoid/Sigmoid:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-106"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "model/final_conv/Conv2D__461",
+      "node_attr": {
+        "op_type": "Reshape",
+        "domain": "",
+        "operands": [
+          "model/sigmoid/Sigmoid:0",
+          "model/final_conv/Conv2D__461_shape__575"
+        ],
+        "results": [
+          "model/final_conv/Conv2D__461:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-107"
+    },
+    {
+      "node_type": "operator",
+      "node_name": "Squeeze__574",
+      "node_attr": {
+        "op_type": "Squeeze",
+        "domain": "",
+        "operands": [
+          "model/final_conv/Conv2D__461:0",
+          "const_zero__246"
+        ],
+        "results": [
+          "Identity:0"
+        ],
+        "attributes": {},
+        "captures": []
+      },
+      "id": "operator-108"
+    },
+    {
+      "node_type": "output",
+      "node_name": "Identity:0",
+      "node_attr": {
+        "tensor": "Identity:0"
+      },
+      "id": "output-0"
+    }
+  ],
+  "edges": [
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "image"
+      ],
+      "source": "input-0",
+      "target": "operator-0"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_conv1/Conv2D__6:0"
+      ],
+      "source": "operator-0",
+      "target": "operator-1"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_conv1/Conv2D:0"
+      ],
+      "source": "operator-1",
+      "target": "operator-2"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_conv1/Relu:0"
+      ],
+      "source": "operator-2",
+      "target": "operator-3"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_conv2/Conv2D:0"
+      ],
+      "source": "operator-3",
+      "target": "operator-4"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_conv2/Relu:0"
+      ],
+      "source": "operator-4",
+      "target": "operator-5"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block1_pool/MaxPool:0"
+      ],
+      "source": "operator-5",
+      "target": "operator-6"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block2_conv1/Conv2D:0"
+      ],
+      "source": "operator-6",
+      "target": "operator-7"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block2_conv1/Relu:0"
+      ],
+      "source": "operator-7",
+      "target": "operator-8"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block2_conv2/Conv2D:0"
+      ],
+      "source": "operator-8",
+      "target": "operator-9"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block2_conv2/Relu:0"
+      ],
+      "source": "operator-9",
+      "target": "operator-10"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "model/block2_conv2/Relu:0"
+      ],
+      "source": "operator-9",
+      "target": "operator-87"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block2_pool/MaxPool:0"
+      ],
+      "source": "operator-10",
+      "target": "operator-11"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv1/Conv2D:0"
+      ],
+      "source": "operator-11",
+      "target": "operator-12"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv1/Relu:0"
+      ],
+      "source": "operator-12",
+      "target": "operator-13"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv2/Conv2D:0"
+      ],
+      "source": "operator-13",
+      "target": "operator-14"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv2/Relu:0"
+      ],
+      "source": "operator-14",
+      "target": "operator-15"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv3/Conv2D:0"
+      ],
+      "source": "operator-15",
+      "target": "operator-16"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv3/Relu:0"
+      ],
+      "source": "operator-16",
+      "target": "operator-17"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "model/block3_conv3/Relu:0"
+      ],
+      "source": "operator-16",
+      "target": "operator-73"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block3_pool/MaxPool:0"
+      ],
+      "source": "operator-17",
+      "target": "operator-18"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv1/Conv2D:0"
+      ],
+      "source": "operator-18",
+      "target": "operator-19"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv1/Relu:0"
+      ],
+      "source": "operator-19",
+      "target": "operator-20"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv2/Conv2D:0"
+      ],
+      "source": "operator-20",
+      "target": "operator-21"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv2/Relu:0"
+      ],
+      "source": "operator-21",
+      "target": "operator-22"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv3/Conv2D:0"
+      ],
+      "source": "operator-22",
+      "target": "operator-23"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv3/Relu:0"
+      ],
+      "source": "operator-23",
+      "target": "operator-24"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "model/block4_conv3/Relu:0"
+      ],
+      "source": "operator-23",
+      "target": "operator-59"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block4_pool/MaxPool:0"
+      ],
+      "source": "operator-24",
+      "target": "operator-25"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv1/Conv2D:0"
+      ],
+      "source": "operator-25",
+      "target": "operator-26"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv1/Relu:0"
+      ],
+      "source": "operator-26",
+      "target": "operator-27"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv2/Conv2D:0"
+      ],
+      "source": "operator-27",
+      "target": "operator-28"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv2/Relu:0"
+      ],
+      "source": "operator-28",
+      "target": "operator-29"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv3/Conv2D:0"
+      ],
+      "source": "operator-29",
+      "target": "operator-30"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv3/Relu:0"
+      ],
+      "source": "operator-30",
+      "target": "operator-31"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "model/block5_conv3/Relu:0"
+      ],
+      "source": "operator-30",
+      "target": "operator-45"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/block5_pool/MaxPool:0"
+      ],
+      "source": "operator-31",
+      "target": "operator-32"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/center_block1_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-32",
+      "target": "operator-33"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/center_block1_relu/Relu:0"
+      ],
+      "source": "operator-33",
+      "target": "operator-34"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/center_block2_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-34",
+      "target": "operator-35"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/center_block2_relu/Relu:0"
+      ],
+      "source": "operator-35",
+      "target": "operator-36"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/center_block2_relu/Relu:0"
+      ],
+      "source": "operator-35",
+      "target": "operator-44"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__537:0"
+      ],
+      "source": "operator-36",
+      "target": "operator-37"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__537:0"
+      ],
+      "source": "operator-36",
+      "target": "operator-38"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Slice__198:0"
+      ],
+      "source": "operator-37",
+      "target": "operator-43"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0_upsampling/Shape:0"
+      ],
+      "source": "operator-38",
+      "target": "operator-39"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0_upsampling/Shape__182:0"
+      ],
+      "source": "operator-39",
+      "target": "operator-40"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0_upsampling/strided_slice:0"
+      ],
+      "source": "operator-40",
+      "target": "operator-41"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0_upsampling/mul:0"
+      ],
+      "source": "operator-41",
+      "target": "operator-42"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "Cast__199:0"
+      ],
+      "source": "operator-42",
+      "target": "operator-43"
+    },
+    {
+      "connections": [
+        [
+          0,
+          3
+        ]
+      ],
+      "tensors": [
+        "Concat__200:0"
+      ],
+      "source": "operator-43",
+      "target": "operator-44"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Resize__201:0"
+      ],
+      "source": "operator-44",
+      "target": "operator-45"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0_concat/concat:0"
+      ],
+      "source": "operator-45",
+      "target": "operator-46"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0a_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-46",
+      "target": "operator-47"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0a_relu/Relu:0"
+      ],
+      "source": "operator-47",
+      "target": "operator-48"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0b_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-48",
+      "target": "operator-49"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0b_relu/Relu:0"
+      ],
+      "source": "operator-49",
+      "target": "operator-50"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage0b_relu/Relu:0"
+      ],
+      "source": "operator-49",
+      "target": "operator-58"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__543:0"
+      ],
+      "source": "operator-50",
+      "target": "operator-51"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__543:0"
+      ],
+      "source": "operator-50",
+      "target": "operator-52"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Slice__253:0"
+      ],
+      "source": "operator-51",
+      "target": "operator-57"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1_upsampling/Shape:0"
+      ],
+      "source": "operator-52",
+      "target": "operator-53"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1_upsampling/Shape__237:0"
+      ],
+      "source": "operator-53",
+      "target": "operator-54"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1_upsampling/strided_slice:0"
+      ],
+      "source": "operator-54",
+      "target": "operator-55"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1_upsampling/mul:0"
+      ],
+      "source": "operator-55",
+      "target": "operator-56"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "Cast__254:0"
+      ],
+      "source": "operator-56",
+      "target": "operator-57"
+    },
+    {
+      "connections": [
+        [
+          0,
+          3
+        ]
+      ],
+      "tensors": [
+        "Concat__255:0"
+      ],
+      "source": "operator-57",
+      "target": "operator-58"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Resize__256:0"
+      ],
+      "source": "operator-58",
+      "target": "operator-59"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1_concat/concat:0"
+      ],
+      "source": "operator-59",
+      "target": "operator-60"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1a_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-60",
+      "target": "operator-61"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1a_relu/Relu:0"
+      ],
+      "source": "operator-61",
+      "target": "operator-62"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1b_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-62",
+      "target": "operator-63"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1b_relu/Relu:0"
+      ],
+      "source": "operator-63",
+      "target": "operator-64"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage1b_relu/Relu:0"
+      ],
+      "source": "operator-63",
+      "target": "operator-72"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__549:0"
+      ],
+      "source": "operator-64",
+      "target": "operator-65"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__549:0"
+      ],
+      "source": "operator-64",
+      "target": "operator-66"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Slice__308:0"
+      ],
+      "source": "operator-65",
+      "target": "operator-71"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2_upsampling/Shape:0"
+      ],
+      "source": "operator-66",
+      "target": "operator-67"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2_upsampling/Shape__292:0"
+      ],
+      "source": "operator-67",
+      "target": "operator-68"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2_upsampling/strided_slice:0"
+      ],
+      "source": "operator-68",
+      "target": "operator-69"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2_upsampling/mul:0"
+      ],
+      "source": "operator-69",
+      "target": "operator-70"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "Cast__309:0"
+      ],
+      "source": "operator-70",
+      "target": "operator-71"
+    },
+    {
+      "connections": [
+        [
+          0,
+          3
+        ]
+      ],
+      "tensors": [
+        "Concat__310:0"
+      ],
+      "source": "operator-71",
+      "target": "operator-72"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Resize__311:0"
+      ],
+      "source": "operator-72",
+      "target": "operator-73"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2_concat/concat:0"
+      ],
+      "source": "operator-73",
+      "target": "operator-74"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2a_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-74",
+      "target": "operator-75"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2a_relu/Relu:0"
+      ],
+      "source": "operator-75",
+      "target": "operator-76"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2b_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-76",
+      "target": "operator-77"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2b_relu/Relu:0"
+      ],
+      "source": "operator-77",
+      "target": "operator-78"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage2b_relu/Relu:0"
+      ],
+      "source": "operator-77",
+      "target": "operator-86"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__555:0"
+      ],
+      "source": "operator-78",
+      "target": "operator-79"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__555:0"
+      ],
+      "source": "operator-78",
+      "target": "operator-80"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Slice__363:0"
+      ],
+      "source": "operator-79",
+      "target": "operator-85"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3_upsampling/Shape:0"
+      ],
+      "source": "operator-80",
+      "target": "operator-81"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3_upsampling/Shape__347:0"
+      ],
+      "source": "operator-81",
+      "target": "operator-82"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3_upsampling/strided_slice:0"
+      ],
+      "source": "operator-82",
+      "target": "operator-83"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3_upsampling/mul:0"
+      ],
+      "source": "operator-83",
+      "target": "operator-84"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "Cast__364:0"
+      ],
+      "source": "operator-84",
+      "target": "operator-85"
+    },
+    {
+      "connections": [
+        [
+          0,
+          3
+        ]
+      ],
+      "tensors": [
+        "Concat__365:0"
+      ],
+      "source": "operator-85",
+      "target": "operator-86"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Resize__366:0"
+      ],
+      "source": "operator-86",
+      "target": "operator-87"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3_concat/concat:0"
+      ],
+      "source": "operator-87",
+      "target": "operator-88"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3a_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-88",
+      "target": "operator-89"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3a_relu/Relu:0"
+      ],
+      "source": "operator-89",
+      "target": "operator-90"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3b_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-90",
+      "target": "operator-91"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3b_relu/Relu:0"
+      ],
+      "source": "operator-91",
+      "target": "operator-92"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage3b_relu/Relu:0"
+      ],
+      "source": "operator-91",
+      "target": "operator-100"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__414:0"
+      ],
+      "source": "operator-92",
+      "target": "operator-93"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Shape__414:0"
+      ],
+      "source": "operator-92",
+      "target": "operator-94"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Slice__418:0"
+      ],
+      "source": "operator-93",
+      "target": "operator-99"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4_upsampling/Shape:0"
+      ],
+      "source": "operator-94",
+      "target": "operator-95"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4_upsampling/Shape__402:0"
+      ],
+      "source": "operator-95",
+      "target": "operator-96"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4_upsampling/strided_slice:0"
+      ],
+      "source": "operator-96",
+      "target": "operator-97"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4_upsampling/mul:0"
+      ],
+      "source": "operator-97",
+      "target": "operator-98"
+    },
+    {
+      "connections": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tensors": [
+        "Cast__419:0"
+      ],
+      "source": "operator-98",
+      "target": "operator-99"
+    },
+    {
+      "connections": [
+        [
+          0,
+          3
+        ]
+      ],
+      "tensors": [
+        "Concat__420:0"
+      ],
+      "source": "operator-99",
+      "target": "operator-100"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Resize__421:0"
+      ],
+      "source": "operator-100",
+      "target": "operator-101"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4a_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-101",
+      "target": "operator-102"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4a_relu/Relu:0"
+      ],
+      "source": "operator-102",
+      "target": "operator-103"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4b_bn/FusedBatchNormV3:0"
+      ],
+      "source": "operator-103",
+      "target": "operator-104"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/decoder_stage4b_relu/Relu:0"
+      ],
+      "source": "operator-104",
+      "target": "operator-105"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/final_conv/Conv2D:0"
+      ],
+      "source": "operator-105",
+      "target": "operator-106"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/sigmoid/Sigmoid:0"
+      ],
+      "source": "operator-106",
+      "target": "operator-107"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "model/final_conv/Conv2D__461:0"
+      ],
+      "source": "operator-107",
+      "target": "operator-108"
+    },
+    {
+      "connections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tensors": [
+        "Identity:0"
+      ],
+      "source": "operator-108",
+      "target": "output-0"
+    }
+  ]
+}

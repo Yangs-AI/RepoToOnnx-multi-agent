@@ -1,0 +1,24 @@
+Segmentation Models: using `tf.keras` framework.
+case0: (1, 32, 32, 3) -> (1, 32, 32, 1)
+case1: (1, 32, 32, 3) -> (1, 32, 32, 1)
+case2: (2, 32, 64, 3) -> (2, 32, 64, 1)
+case3: (1, 64, 32, 3) -> (1, 64, 32, 1)
+case4: (1, 64, 64, 3) -> (1, 64, 64, 1)
+case5: (1, 64, 96, 3) -> (1, 64, 96, 1)
+case6: (1, 96, 64, 3) -> (1, 96, 64, 1)
+case7: (1, 64, 64, 3) -> (1, 64, 64, 1)
+case8: (1, 256, 256, 3) -> (1, 256, 256, 1)
+case9: (1, 32, 32, 3) -> (1, 32, 32, 1)
+case10: (1, 32, 64, 3) -> (1, 32, 64, 1)
+case11: (2, 64, 96, 3) -> (2, 64, 96, 1)
+Exported D:\ComputationalGraphExtractor\test_output\scout_20261203_202235_402636\unet_vgg16.onnx; saved 12 original-framework references
+WARNING:tensorflow:From C:\anaconda\envs\ComputationalGraphExtractor_agent\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:From C:\anaconda\envs\ComputationalGraphExtractor_agent\Lib\site-packages\tf2onnx\tf_loader.py:68: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:From C:\anaconda\envs\ComputationalGraphExtractor_agent\Lib\site-packages\tf2onnx\tf_loader.py:72: The name tf.train.import_meta_graph is deprecated. Please use tf.compat.v1.train.import_meta_graph instead.
+
+WARNING:tensorflow:From C:\anaconda\envs\ComputationalGraphExtractor_agent\Lib\site-packages\keras\src\backend.py:277: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:From C:\anaconda\envs\ComputationalGraphExtractor_agent\Lib\site-packages\keras\src\layers\pooling\max_pooling2d.py:161: The name tf.nn.max_pool is deprecated. Please use tf.nn.max_pool2d instead.
+

@@ -1,0 +1,1046 @@
+{
+  "repo_path": "D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master",
+  "target_agent": "dependency_recovery",
+  "status": "succeeded",
+  "input_decision": {
+    "status": "ready",
+    "target_agent": "dependency_recovery",
+    "reason": "已检索项目源码、测试、README 和 docs 中的 ONNX、转换、导出及模型保存线索，未发现适用的已有导出调用。README.rst:62:71 仅提及 TensorRT 转换用途，没有导出实现。框架为 Keras 或 tf.keras：segmentation_models/__init__.py:53:101 实际选择并注入框架模块，110:120 暴露 Unet、PSPNet、Linknet、FPN 构造入口。本次覆盖四种架构的入口及测试，重点完整阅读 Unet：其构造函数通过 Backbones.get_backbone 创建编码器，再由 build_unet 创建 Keras Model（segmentation_models/models/unet.py:109:175、210:252）；原框架推理使用 model.predict(x)，测试明确提供 NHWC 输入和 encoder_weights=None 的构造方式（tests/test_models.py:57:98）。可恢复实例为默认 vgg16 Unet，设置 encoder_weights=None、weights=None；五级解码器通道为 256、128、64、32、16，输出为单通道 sigmoid，结构来自源码默认值，不依赖训练权重推断。下一阶段可沿 requirements.txt 的依赖版本、BackbonesFactory 的编码器工厂和原始构造入口恢复环境，初始化实例参数并实现 ONNX 导出。",
+    "candidate_assessments": [],
+    "evidence_ids": [
+      "source:segmentation_models/__init__.py:53:101",
+      "source:segmentation_models/__init__.py:110:120",
+      "source:segmentation_models/models/unet.py:109:175",
+      "source:segmentation_models/models/unet.py:210:252",
+      "source:segmentation_models/backbones/backbones_factory.py:1:23",
+      "source:segmentation_models/backbones/backbones_factory.py:93:113",
+      "source:tests/test_models.py:57:132",
+      "source:requirements.txt:1:3",
+      "source:docs/install.rst:4:17",
+      "source:README.rst:62:77"
+    ],
+    "known_gaps": [
+      "仓库包含四种分割架构及多种编码器，用户未指定唯一实例；默认 vgg16 Unet 是有源码依据的恢复起点，不代表已确定唯一目标。",
+      "编码器的部分实现来自外部 image-classifiers、keras-applications 和 efficientnet，需下一阶段恢复依赖；当前没有导入或执行项目代码。",
+      "Keras/TensorFlow 与转换工具的兼容版本尚未验证；安装文档的 efficientnet 版本与 requirements.txt 不同，应结合实际依赖恢复。",
+      "下一阶段需固定输入尺寸、数据布局和初始化随机种子，保留同一实例参数，用原框架推理结果验证 ONNX 图与参数一致性。"
+    ]
+  },
+  "evidence_records": {
+    "source:segmentation_models/__init__.py:53:101": {
+      "file_path": "segmentation_models/__init__.py",
+      "start_line": 53,
+      "end_line": 101,
+      "source": "def set_framework(name):\n    \"\"\"Set framework for Segmentation Models\n\n    Args:\n        name (str): one of ``keras``, ``tf.keras``, case insensitive.\n\n    Raises:\n        ValueError: in case of incorrect framework name.\n        ImportError: in case framework is not installed.\n\n    \"\"\"\n    name = name.lower()\n\n    if name == _KERAS_FRAMEWORK_NAME:\n        import keras\n        import efficientnet.keras  # init custom objects\n    elif name == _TF_KERAS_FRAMEWORK_NAME:\n        from tensorflow import keras\n        import efficientnet.tfkeras  # init custom objects\n    else:\n        raise ValueError('Not correct module name `{}`, use `{}` or `{}`'.format(\n            name, _KERAS_FRAMEWORK_NAME, _TF_KERAS_FRAMEWORK_NAME))\n\n    global _KERAS_BACKEND, _KERAS_LAYERS, _KERAS_MODELS\n    global _KERAS_UTILS, _KERAS_LOSSES, _KERAS_FRAMEWORK\n\n    _KERAS_FRAMEWORK = name\n    _KERAS_BACKEND = keras.backend\n    _KERAS_LAYERS = keras.layers\n    _KERAS_MODELS = keras.models\n    _KERAS_UTILS = keras.utils\n    _KERAS_LOSSES = keras.losses\n\n    # allow losses/metrics get keras submodules\n    base.KerasObject.set_submodules(\n        backend=keras.backend,\n        layers=keras.layers,\n        models=keras.models,\n        utils=keras.utils,\n    )\n\n\n# set default framework\n_framework = os.environ.get('SM_FRAMEWORK', _DEFAULT_KERAS_FRAMEWORK)\ntry:\n    set_framework(_framework)\nexcept ImportError:\n    other = _TF_KERAS_FRAMEWORK_NAME if _framework == _KERAS_FRAMEWORK_NAME else _KERAS_FRAMEWORK_NAME\n    set_framework(other)"
+    },
+    "source:segmentation_models/__init__.py:110:120": {
+      "file_path": "segmentation_models/__init__.py",
+      "start_line": 110,
+      "end_line": 120,
+      "source": "# wrap segmentation models with framework modules\nfrom .backbones.backbones_factory import Backbones\nfrom .models.unet import Unet as _Unet\nfrom .models.pspnet import PSPNet as _PSPNet\nfrom .models.linknet import Linknet as _Linknet\nfrom .models.fpn import FPN as _FPN\n\nUnet = inject_global_submodules(_Unet)\nPSPNet = inject_global_submodules(_PSPNet)\nLinknet = inject_global_submodules(_Linknet)\nFPN = inject_global_submodules(_FPN)"
+    },
+    "source:segmentation_models/models/unet.py:109:175": {
+      "file_path": "segmentation_models/models/unet.py",
+      "start_line": 109,
+      "end_line": 175,
+      "source": "def build_unet(\n        backbone,\n        decoder_block,\n        skip_connection_layers,\n        decoder_filters=(256, 128, 64, 32, 16),\n        n_upsample_blocks=5,\n        classes=1,\n        activation='sigmoid',\n        use_batchnorm=True,\n):\n    input_ = backbone.input\n    x = backbone.output\n\n    # extract skip connections\n    skips = ([backbone.get_layer(name=i).output if isinstance(i, str)\n              else backbone.get_layer(index=i).output for i in skip_connection_layers])\n\n    # add center block if previous operation was maxpooling (for vgg models)\n    if isinstance(backbone.layers[-1], layers.MaxPooling2D):\n        x = Conv3x3BnReLU(512, use_batchnorm, name='center_block1')(x)\n        x = Conv3x3BnReLU(512, use_batchnorm, name='center_block2')(x)\n\n    # building decoder blocks\n    for i in range(n_upsample_blocks):\n\n        if i < len(skips):\n            skip = skips[i]\n        else:\n            skip = None\n\n        x = decoder_block(decoder_filters[i], stage=i, use_batchnorm=use_batchnorm)(x, skip)\n\n    # model head (define number of output classes)\n    x = layers.Conv2D(\n        filters=classes,\n        kernel_size=(3, 3),\n        padding='same',\n        use_bias=True,\n        kernel_initializer='glorot_uniform',\n        name='final_conv',\n    )(x)\n    x = layers.Activation(activation, name=activation)(x)\n\n    # create keras model instance\n    model = models.Model(input_, x)\n\n    return model\n\n\n# ---------------------------------------------------------------------\n#  Unet Model\n# ---------------------------------------------------------------------\n\ndef Unet(\n        backbone_name='vgg16',\n        input_shape=(None, None, 3),\n        classes=1,\n        activation='sigmoid',\n        weights=None,\n        encoder_weights='imagenet',\n        encoder_freeze=False,\n        encoder_features='default',\n        decoder_block_type='upsampling',\n        decoder_filters=(256, 128, 64, 32, 16),\n        decoder_use_batchnorm=True,\n        **kwargs\n):"
+    },
+    "source:segmentation_models/models/unet.py:210:252": {
+      "file_path": "segmentation_models/models/unet.py",
+      "start_line": 210,
+      "end_line": 252,
+      "source": "    global backend, layers, models, keras_utils\n    submodule_args = filter_keras_submodules(kwargs)\n    backend, layers, models, keras_utils = get_submodules_from_kwargs(submodule_args)\n\n    if decoder_block_type == 'upsampling':\n        decoder_block = DecoderUpsamplingX2Block\n    elif decoder_block_type == 'transpose':\n        decoder_block = DecoderTransposeX2Block\n    else:\n        raise ValueError('Decoder block type should be in (\"upsampling\", \"transpose\"). '\n                         'Got: {}'.format(decoder_block_type))\n\n    backbone = Backbones.get_backbone(\n        backbone_name,\n        input_shape=input_shape,\n        weights=encoder_weights,\n        include_top=False,\n        **kwargs,\n    )\n\n    if encoder_features == 'default':\n        encoder_features = Backbones.get_feature_layers(backbone_name, n=4)\n\n    model = build_unet(\n        backbone=backbone,\n        decoder_block=decoder_block,\n        skip_connection_layers=encoder_features,\n        decoder_filters=decoder_filters,\n        classes=classes,\n        activation=activation,\n        n_upsample_blocks=len(decoder_filters),\n        use_batchnorm=decoder_use_batchnorm,\n    )\n\n    # lock encoder weights for fine-tuning\n    if encoder_freeze:\n        freeze_model(backbone, **kwargs)\n\n    # loading model weights\n    if weights is not None:\n        model.load_weights(weights)\n\n    return model"
+    },
+    "source:segmentation_models/backbones/backbones_factory.py:1:23": {
+      "file_path": "segmentation_models/backbones/backbones_factory.py",
+      "start_line": 1,
+      "end_line": 23,
+      "source": "import copy\nimport efficientnet.model as eff\nfrom classification_models.models_factory import ModelsFactory\n\nfrom . import inception_resnet_v2 as irv2\nfrom . import inception_v3 as iv3\n\n\nclass BackbonesFactory(ModelsFactory):\n    _default_feature_layers = {\n\n        # List of layers to take features from backbone in the following order:\n        # (x16, x8, x4, x2, x1) - `x4` mean that features has 4 times less spatial\n        # resolution (Height x Width) than input image.\n\n        # VGG\n        'vgg16': ('block5_conv3', 'block4_conv3', 'block3_conv3', 'block2_conv2', 'block1_conv2'),\n        'vgg19': ('block5_conv4', 'block4_conv4', 'block3_conv4', 'block2_conv2', 'block1_conv2'),\n\n        # ResNets\n        'resnet18': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\n        'resnet34': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\n        'resnet50': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),"
+    },
+    "source:segmentation_models/backbones/backbones_factory.py:93:113": {
+      "file_path": "segmentation_models/backbones/backbones_factory.py",
+      "start_line": 93,
+      "end_line": 113,
+      "source": "    @property\n    def models(self):\n        all_models = copy.copy(self._models)\n        all_models.update(self._models_update)\n        for k in self._models_delete:\n            del all_models[k]\n        return all_models\n\n    def get_backbone(self, name, *args, **kwargs):\n        model_fn, _ = self.get(name)\n        model = model_fn(*args, **kwargs)\n        return model\n\n    def get_feature_layers(self, name, n=5):\n        return self._default_feature_layers[name][:n]\n\n    def get_preprocessing(self, name):\n        return self.get(name)[1]\n\n\nBackbones = BackbonesFactory()"
+    },
+    "source:tests/test_models.py:57:132": {
+      "file_path": "tests/test_models.py",
+      "start_line": 57,
+      "end_line": 132,
+      "source": "@keras_test\ndef _test_none_shape(model_fn, backbone, *args, **kwargs):\n\n    # define number of channels\n    input_shape = kwargs.get('input_shape', None)\n    n_channels = 3 if input_shape is None else input_shape[-1]\n\n    # create test sample\n    x = np.ones((1, 32, 32, n_channels))\n\n    # define model and process sample\n    model = model_fn(backbone, *args, **kwargs)\n    y = model.predict(x)\n\n    # check output dimensions\n    assert x.shape[:-1] == y.shape[:-1]\n\n\n@keras_test\ndef _test_shape(model_fn, backbone, input_shape, *args, **kwargs):\n\n    # create test sample\n    x = np.ones((1, *input_shape))\n\n    # define model and process sample\n    model = model_fn(backbone, input_shape=input_shape, *args, **kwargs)\n    y = model.predict(x)\n\n    # check output dimensions\n    assert x.shape[:-1] == y.shape[:-1]\n\n\n@pytest.mark.parametrize('backbone', _select_names(BACKBONES))\ndef test_unet(backbone):\n    _test_none_shape(\n        Unet, backbone, encoder_weights=None)\n\n    _test_none_shape(\n        Unet, backbone, encoder_weights='imagenet')\n\n    _test_shape(\n        Unet, backbone, input_shape=(256, 256, 4), encoder_weights=None)\n\n\n@pytest.mark.parametrize('backbone', _select_names(BACKBONES))\ndef test_linknet(backbone):\n    _test_none_shape(\n        Linknet, backbone, encoder_weights=None)\n\n    _test_none_shape(\n        Linknet, backbone, encoder_weights='imagenet')\n\n    _test_shape(\n        Linknet, backbone, input_shape=(256, 256, 4), encoder_weights=None)\n\n\n@pytest.mark.parametrize('backbone', _select_names(BACKBONES))\ndef test_pspnet(backbone):\n\n    _test_shape(\n        PSPNet, backbone, input_shape=(384, 384, 4), encoder_weights=None)\n\n    _test_shape(\n        PSPNet, backbone, input_shape=(384, 384, 3), encoder_weights='imagenet')\n\n\n@pytest.mark.parametrize('backbone', _select_names(BACKBONES))\ndef test_fpn(backbone):\n    _test_none_shape(\n        FPN, backbone, encoder_weights=None)\n\n    _test_none_shape(\n        FPN, backbone, encoder_weights='imagenet')\n\n    _test_shape(\n        FPN, backbone, input_shape=(256, 256, 4), encoder_weights=None)"
+    },
+    "source:requirements.txt:1:3": {
+      "file_path": "requirements.txt",
+      "start_line": 1,
+      "end_line": 3,
+      "source": "keras_applications>=1.0.7,<=1.0.8\nimage-classifiers==1.0.0\nefficientnet==1.1.1"
+    },
+    "source:docs/install.rst:4:17": {
+      "file_path": "docs/install.rst",
+      "start_line": 4,
+      "end_line": 17,
+      "source": "**Requirements**\n\n1) Python 3\n2) Keras >= 2.2.0 or TensorFlow >= 1.13\n3) keras-applications >= 1.0.7, <=1.0.8\n4) image-classifiers == 1.0.0\n5) efficientnet == 1.0.0\n\n\n.. note::\n\n    This library does not have Tensorflow_ in a requirements.txt\n    for installation. Please, choose suitable version ('cpu'/'gpu')\n    and install it manually using official Guide_."
+    },
+    "source:README.rst:62:77": {
+      "file_path": "README.rst",
+      "start_line": 62,
+      "end_line": 77,
+      "source": "You can also specify what kind of ``image_data_format`` to use, segmentation-models works with both: ``channels_last`` and ``channels_first``.\nThis can be useful for further model conversion to Nvidia TensorRT format or optimizing model for cpu/gpu computations.\n\n.. code:: python\n\n    import keras\n    # or from tensorflow import keras\n\n    keras.backend.set_image_data_format('channels_last')\n    # or keras.backend.set_image_data_format('channels_first')\n\nCreated segmentation model is just an instance of Keras Model, which can be build as easy as:\n\n.. code:: python\n    \n    model = sm.Unet()"
+    }
+  },
+  "attempts": [
+    {
+      "raw_response": "{\n  \"status\": \"ready\",\n  \"reason\": \"已准备一次执行尝试，尚未安装、导入项目或执行验证。选择源码默认的 VGG16 Unet：编码器 include_top=False，四个跳接取 block5_conv3、block4_conv3、block3_conv3、block2_conv2；两个中心卷积块各 512 通道，五级上采样解码器通道为 256/128/64/32/16，保留 BatchNormalization，输出单通道 sigmoid。依据为 models/unet.py、_common_blocks.py、_utils.py、backbones/backbones_factory.py、框架注入入口及 tests/test_models.py；外部工厂继续映射到 keras-applications 的真实 VGG16 实现，参见 [ModelsFactory](https://raw.githubusercontent.com/qubvel/classification_models/master/classification_models/models_factory.py) 和 [VGG16 源码](https://raw.githubusercontent.com/keras-team/keras-applications/1.0.8/keras_applications/vgg16.py)。使用测试明确允许的 encoder_weights=None、weights=None，固定种子调用原实现初始化参数，包括 BN 默认状态；未恢复训练模型的预测能力。输入采用源码默认 NHWC float32、动态 batch/高/宽，合法高宽至少 32 且为 32 的倍数。导出覆盖完整模型前向计算，不含损失、训练或图外预处理。环境检查显示当前为 Python 3.11；选用 TensorFlow 2.15.1/Keras 2.15，避免旧项目进入 Keras 3，原项目依赖依 requirements.txt 固定，efficientnet 使用 1.1.1 而非过时安装文档中的 1.0.0。转换采用 tf2onnx 1.16.1 的 from_function 和其支持范围上限 opset 18，依据 [转换器文档](https://raw.githubusercontent.com/onnx/tensorflow-onnx/v1.16.1/README.md)；固定 NumPy 1.26.4、ONNX 1.16.2 和 protobuf 3.20.3，使 TensorFlow 与转换器依赖兼容，protobuf 约束见 [转换器依赖声明](https://raw.githubusercontent.com/onnx/tensorflow-onnx/v1.16.1/setup.py)。脚本对同一模型以 training=False 计算十二组参考输出，涵盖测试中的 32×32 与 256×256 尺寸、合法矩形、batch 1/2、零/一、随机正负值、梯度、棋盘、脉冲和经原项目 VGG16 预处理的合成 RGB 图像。预处理后的张量直接作为 ONNX 输入保存；不声称测量了分支覆盖率，也不覆盖其他架构、转置卷积配置或训练路径。\",\n  \"command\": [\n    \"C:\\\\anaconda\\\\envs\\\\ComputationalGraphExtractor_agent\\\\python.exe\",\n    \"D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261203_202235_402636\\\\recovered_export.py\"\n  ],\n  \"dependencies\": [\n    \"tensorflow==2.15.1\",\n    \"keras==2.15.0\",\n    \"keras-applications==1.0.8\",\n    \"image-classifiers==1.0.0\",\n    \"efficientnet==1.1.1\",\n    \"tf2onnx==1.16.1\",\n    \"numpy==1.26.4\",\n    \"onnx==1.16.2\",\n    \"protobuf==3.20.3\",\n    \"onnxruntime>=1.17\"\n  ],\n  \"working_directory\": \"D:\\\\ComputationalGraphExtractor\\\\test_repos\\\\segmentation_models-master\",\n  \"expected_onnx_path\": \"D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261203_202235_402636\\\\unet_vgg16.onnx\",\n  \"generated_script\": \"import os\\nimport sys\\nfrom pathlib import Path\\n\\nROOT = Path(r'D:\\\\ComputationalGraphExtractor\\\\test_repos\\\\segmentation_models-master')\\nOUTPUT = Path(r'D:\\\\ComputationalGraphExtractor\\\\test_output\\\\scout_20261203_202235_402636\\\\unet_vgg16.onnx')\\nos.environ['SM_FRAMEWORK'] = 'tf.keras'\\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\\nos.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'\\nos.environ['TF_DETERMINISTIC_OPS'] = '1'\\nsys.path.insert(0, str(ROOT))\\nos.chdir(ROOT)\\n\\nimport numpy as np\\nimport tensorflow as tf\\nimport tf2onnx\\nimport onnx\\nimport segmentation_models as sm\\n\\n\\ndef main():\\n    if Path(sm.__file__).resolve().parent != (ROOT / 'segmentation_models').resolve():\\n        raise RuntimeError('Imported segmentation_models from the wrong directory')\\n    tf.keras.backend.clear_session()\\n    tf.keras.backend.set_image_data_format('channels_last')\\n    tf.keras.backend.set_floatx('float32')\\n    tf.keras.utils.set_random_seed(20261203)\\n    tf.config.experimental.enable_op_determinism()\\n    model = sm.Unet(\\n        backbone_name='vgg16', input_shape=(None, None, 3),\\n        classes=1, activation='sigmoid', weights=None,\\n        encoder_weights=None, encoder_freeze=False,\\n        encoder_features='default', decoder_block_type='upsampling',\\n        decoder_filters=(256, 128, 64, 32, 16),\\n        decoder_use_batchnorm=True,\\n    )\\n    signature = [tf.TensorSpec([None, None, None, 3], tf.float32, name='image')]\\n\\n    @tf.function(input_signature=signature)\\n    def forward(image):\\n        return tf.identity(model(image, training=False), name='segmentation')\\n\\n    OUTPUT.parent.mkdir(parents=True, exist_ok=True)\\n    graph, _ = tf2onnx.convert.from_function(\\n        forward, input_signature=signature, opset=18,\\n        output_path=str(OUTPUT),\\n    )\\n    onnx.checker.check_model(str(OUTPUT))\\n    if len(graph.graph.input) != 1 or len(graph.graph.output) != 1:\\n        raise RuntimeError('Expected exactly one ONNX input and one output')\\n    inp = graph.graph.input[0]\\n    out = graph.graph.output[0]\\n    for value in (inp, out):\\n        tensor = value.type.tensor_type\\n        if tensor.elem_type != onnx.TensorProto.FLOAT:\\n            raise RuntimeError('Expected float32 ONNX interface')\\n        if len(tensor.shape.dim) != 4:\\n            raise RuntimeError('Expected rank-four ONNX interface')\\n        if any(d.HasField('dim_value') for d in tensor.shape.dim[:3]):\\n            raise RuntimeError('Dynamic batch/spatial dimensions were not preserved')\\n\\n    rng = np.random.default_rng(20261203)\\n    cases = []\\n    cases.append(np.zeros((1, 32, 32, 3), dtype=np.float32))\\n    cases.append(np.ones((1, 32, 32, 3), dtype=np.float32))\\n    cases.append(rng.uniform(0, 1, (2, 32, 64, 3)).astype(np.float32))\\n    cases.append(rng.uniform(-1, 1, (1, 64, 32, 3)).astype(np.float32))\\n    cases.append(rng.normal(0, 0.5, (1, 64, 64, 3)).astype(np.float32))\\n\\n    yy, xx = np.meshgrid(np.linspace(0, 1, 64, dtype=np.float32),\\n                         np.linspace(0, 1, 96, dtype=np.float32), indexing='ij')\\n    cases.append(np.stack([xx, yy, (xx + yy) * 0.5], axis=-1)[None])\\n    yy_i, xx_i = np.indices((96, 64))\\n    board = ((yy_i + xx_i) % 2).astype(np.float32)\\n    cases.append(np.stack([board, 1 - board, board * 0.5], axis=-1)[None])\\n    impulse = np.zeros((1, 64, 64, 3), dtype=np.float32)\\n    impulse[0, 32, 32, 0] = 1\\n    impulse[0, 0, 0, 1] = 1\\n    impulse[0, -1, -1, 2] = 1\\n    cases.append(impulse)\\n\\n    preprocess = sm.get_preprocessing('vgg16')\\n    rgb = rng.integers(0, 256, size=(1, 256, 256, 3)).astype(np.float32)\\n    cases.append(np.asarray(preprocess(rgb.copy()), dtype=np.float32))\\n    cases.append(np.asarray(preprocess(np.zeros((1, 32, 32, 3), dtype=np.float32)), dtype=np.float32))\\n    cases.append(np.asarray(preprocess(np.full((1, 32, 64, 3), 255, dtype=np.float32)), dtype=np.float32))\\n    bands = np.zeros((2, 64, 96, 3), dtype=np.float32)\\n    bands[0, :, :32, 0] = 255\\n    bands[0, :, 32:64, 1] = 255\\n    bands[0, :, 64:, 2] = 255\\n    bands[1] = 255 - bands[0]\\n    cases.append(np.asarray(preprocess(bands.copy()), dtype=np.float32))\\n\\n    data = {}\\n    for i, x in enumerate(cases):\\n        x = np.ascontiguousarray(x, dtype=np.float32)\\n        if x.ndim != 4 or x.shape[-1] != 3 or any(d < 32 or d % 32 for d in x.shape[1:3]):\\n            raise RuntimeError('Invalid validation input shape')\\n        # Reference comes directly from the original framework and model instance.\\n        y = np.asarray(model(tf.convert_to_tensor(x), training=False).numpy(), dtype=np.float32)\\n        if y.shape != x.shape[:-1] + (1,):\\n            raise RuntimeError('Unexpected model output shape')\\n        if not np.isfinite(x).all() or not np.isfinite(y).all():\\n            raise RuntimeError('Non-finite validation values')\\n        data[f'case{i}:input:{inp.name}'] = x\\n        data[f'case{i}:output:{out.name}'] = y\\n        print(f'case{i}: {x.shape} -> {y.shape}', flush=True)\\n    np.savez(str(OUTPUT.with_suffix('.validation.npz')), **data)\\n    print(f'Exported {OUTPUT}; saved {len(cases)} original-framework references', flush=True)\\n\\n\\nif __name__ == '__main__':\\n    main()\\n\",\n  \"changes\": [\n    \"不修改原项目；新增宿主保存的导出入口，显式设置原项目 sys.path、工作目录和 SM_FRAMEWORK=tf.keras。\",\n    \"复用原 Unet、BackbonesFactory、Conv2dBn、解码器、框架注入及 VGG16 预处理实现，不重写模型。\",\n    \"以原测试支持的初始化权重模式替代默认 ImageNet 权重下载，保持默认结构与 BN 推理状态。\",\n    \"仅用 tf.function 适配转换接口并命名输出，training=False 固定推理语义，未增加模型包装类或改变核心运算。\",\n    \"导出动态 NHWC ONNX，并按实际图输入输出名称保存十二组原框架参考数组至 unet_vgg16.validation.npz。\"\n  ],\n  \"known_gaps\": [\n    \"ready 仅表示可开始执行尝试；依赖安装、转换和 ONNX Runtime CPU 数值比较均未执行。\",\n    \"tf2onnx 1.16.1 文档的 Python 测试范围到 3.10；当前 Python 3.11 的组合需由宿主实际确认，不能据此声称已验证兼容。\",\n    \"当前环境 NumPy 2.4.6 和 ONNX 1.23.2 需要按 dependencies 调整；此入口不使用已安装的 onnxscript。\",\n    \"外部 ModelsFactory 在线核对使用上游 master 源码；安装 image-classifiers 1.0.0 后仍需确认实际发行包的映射和接口。\",\n    \"目标是有默认配置依据的 VGG16 Unet，不代表仓库全部架构；未加载训练检查点，样本为合成输入，不验证分割准确率。\"\n  ]\n}",
+      "commands": [
+        {
+          "aggregatedOutput": "keras_applications>=1.0.7,<=1.0.8\r\nimage-classifiers==1.0.0\r\nefficientnet==1.1.1\r\nfrom keras_applications import get_submodules_from_kwargs\r\n\r\nfrom ._common_blocks import Conv2dBn\r\nfrom ._utils import freeze_model, filter_keras_submodules\r\nfrom ..backbones.backbones_factory import Backbones\r\n\r\nbackend = None\r\nlayers = None\r\nmodels = None\r\nkeras_utils = None\r\n\r\n\r\n# ---------------------------------------------------------------------\r\n#  Utility functions\r\n# ---------------------------------------------------------------------\r\n\r\ndef get_submodules():\r\n    return {\r\n        'backend': backend,\r\n        'models': models,\r\n        'layers': layers,\r\n        'utils': keras_utils,\r\n    }\r\n\r\n\r\n# ---------------------------------------------------------------------\r\n#  Blocks\r\n# ---------------------------------------------------------------------\r\n\r\ndef Conv3x3BnReLU(filters, use_batchnorm, name=None):\r\n    kwargs = get_submodules()\r\n\r\n    def wrapper(input_tensor):\r\n        return Conv2dBn(\r\n            filters,\r\n            kernel_size=3,\r\n            activation='relu',\r\n            kernel_initializer='he_uniform',\r\n            padding='same',\r\n            use_batchnorm=use_batchnorm,\r\n            name=name,\r\n            **kwargs\r\n        )(input_tensor)\r\n\r\n    return wrapper\r\n\r\n\r\ndef DecoderUpsamplingX2Block(filters, stage, use_batchnorm=False):\r\n    up_name = 'decoder_stage{}_upsampling'.format(stage)\r\n    conv1_name = 'decoder_stage{}a'.format(stage)\r\n    conv2_name = 'decoder_stage{}b'.format(stage)\r\n    concat_name = 'decoder_stage{}_concat'.format(stage)\r\n\r\n    concat_axis = 3 if backend.image_data_format() == 'channels_last' else 1\r\n\r\n    def wrapper(input_tensor, skip=None):\r\n        x = layers.UpSampling2D(size=2, name=up_name)(input_tensor)\r\n\r\n        if skip is not None:\r\n            x = layers.Concatenate(axis=concat_axis, name=concat_name)([x, skip])\r\n\r\n        x = Conv3x3BnReLU(filters, use_batchnorm, name=conv1_name)(x)\r\n        x = Conv3x3BnReLU(filters, use_batchnorm, name=conv2_name)(x)\r\n\r\n        return x\r\n\r\n    return wrapper\r\n\r\n\r\ndef DecoderTransposeX2Block(filters, stage, use_batchnorm=False):\r\n    transp_name = 'decoder_stage{}a_transpose'.format(stage)\r\n    bn_name = 'decoder_stage{}a_bn'.format(stage)\r\n    relu_name = 'decoder_stage{}a_relu'.format(stage)\r\n    conv_block_name = 'decoder_stage{}b'.format(stage)\r\n    concat_name = 'decoder_stage{}_concat'.format(stage)\r\n\r\n    concat_axis = bn_axis = 3 if backend.image_data_format() == 'channels_last' else 1\r\n\r\n    def layer(input_tensor, skip=None):\r\n\r\n        x = layers.Conv2DTranspose(\r\n            filters,\r\n            kernel_size=(4, 4),\r\n            strides=(2, 2),\r\n            padding='same',\r\n            name=transp_name,\r\n            use_bias=not use_batchnorm,\r\n        )(input_tensor)\r\n\r\n        if use_batchnorm:\r\n            x = layers.BatchNormalization(axis=bn_axis, name=bn_name)(x)\r\n\r\n        x = layers.Activation('relu', name=relu_name)(x)\r\n\r\n        if skip is not None:\r\n            x = layers.Concatenate(axis=concat_axis, name=concat_name)([x, skip])\r\n\r\n        x = Conv3x3BnReLU(filters, use_batchnorm, name=conv_block_name)(x)\r\n\r\n        return x\r\n\r\n    return layer\r\n\r\n\r\n# ---------------------------------------------------------------------\r\n#  Unet Decoder\r\n# ---------------------------------------------------------------------\r\n\r\ndef build_unet(\r\n        backbone,\r\n        decoder_block,\r\n        skip_connection_layers,\r\n        decoder_filters=(256, 128, 64, 32, 16),\r\n        n_upsample_blocks=5,\r\n        classes=1,\r\n        activation='sigmoid',\r\n        use_batchnorm=True,\r\n):\r\n    input_ = backbone.input\r\n    x = backbone.output\r\n\r\n    # extract skip connections\r\n    skips = ([backbone.get_layer(name=i).output if isinstance(i, str)\r\n              else backbone.get_layer(index=i).output for i in skip_connection_layers])\r\n\r\n    # add center block if previous operation was maxpooling (for vgg models)\r\n    if isinstance(backbone.layers[-1], layers.MaxPooling2D):\r\n        x = Conv3x3BnReLU(512, use_batchnorm, name='center_block1')(x)\r\n        x = Conv3x3BnReLU(512, use_batchnorm, name='center_block2')(x)\r\n\r\n    # building decoder blocks\r\n    for i in range(n_upsample_blocks):\r\n\r\n        if i < len(skips):\r\n            skip = skips[i]\r\n        else:\r\n            skip = None\r\n\r\n        x = decoder_block(decoder_filters[i], stage=i, use_batchnorm=use_batchnorm)(x, skip)\r\n\r\n    # model head (define number of output classes)\r\n    x = layers.Conv2D(\r\n        filters=classes,\r\n        kernel_size=(3, 3),\r\n        padding='same',\r\n        use_bias=True,\r\n        kernel_initializer='glorot_uniform',\r\n        name='final_conv',\r\n    )(x)\r\n    x = layers.Activation(activation, name=activation)(x)\r\n\r\n    # create keras model instance\r\n    model = models.Model(input_, x)\r\n\r\n    return model\r\n\r\n\r\n# ---------------------------------------------------------------------\r\n#  Unet Model\r\n# ---------------------------------------------------------------------\r\n\r\ndef Unet(\r\n        backbone_name='vgg16',\r\n        input_shape=(None, None, 3),\r\n        classes=1,\r\n        activation='sigmoid',\r\n        weights=None,\r\n        encoder_weights='imagenet',\r\n        encoder_freeze=False,\r\n        encoder_features='default',\r\n        decoder_block_type='upsampling',\r\n        decoder_filters=(256, 128, 64, 32, 16),\r\n        decoder_use_batchnorm=True,\r\n        **kwargs\r\n):\r\n    \"\"\" Unet_ is a fully convolution neural network for image semantic segmentation\r\n\r\n    Args:\r\n        backbone_name: name of classification model (without last dense layers) used as feature\r\n            extractor to build segmentation model.\r\n        input_shape: shape of input data/image ``(H, W, C)``, in general\r\n            case you do not need to set ``H`` and ``W`` shapes, just pass ``(None, None, C)`` to make your model be\r\n            able to process images af any size, but ``H`` and ``W`` of input images should be divisible by factor ``32``.\r\n        classes: a number of classes for output (output shape - ``(h, w, classes)``).\r\n        activation: name of one of ``keras.activations`` for last model layer\r\n            (e.g. ``sigmoid``, ``softmax``, ``linear``).\r\n        weights: optional, path to model weights.\r\n        encoder_weights: one of ``None`` (random initialization), ``imagenet`` (pre-training on ImageNet).\r\n        encoder_freeze: if ``True`` set all layers of encoder (backbone model) as non-trainable.\r\n        encoder_features: a list of layer numbers or names starting from top of the model.\r\n            Each of these layers will be concatenated with corresponding decoder block. If ``default`` is used\r\n            layer names are taken from ``DEFAULT_SKIP_CONNECTIONS``.\r\n        decoder_block_type: one of blocks with following layers structure:\r\n\r\n            - `upsampling`:  ``UpSampling2D`` -> ``Conv2D`` -> ``Conv2D``\r\n            - `transpose`:   ``Transpose2D`` -> ``Conv2D``\r\n\r\n        decoder_filters: list of numbers of ``Conv2D`` layer filters in decoder blocks\r\n        decoder_use_batchnorm: if ``True``, ``BatchNormalisation`` layer between ``Conv2D`` and ``Activation`` layers\r\n            is used.\r\n\r\n    Returns:\r\n        ``keras.models.Model``: **Unet**\r\n\r\n    .. _Unet:\r\n        https://arxiv.org/pdf/1505.04597\r\n\r\n    \"\"\"\r\n\r\n    global backend, layers, models, keras_utils\r\n    submodule_args = filter_keras_submodules(kwargs)\r\n    backend, layers, models, keras_utils = get_submodules_from_kwargs(submodule_args)\r\n\r\n    if decoder_block_type == 'upsampling':\r\n        decoder_block = DecoderUpsamplingX2Block\r\n    elif decoder_block_type == 'transpose':\r\n        decoder_block = DecoderTransposeX2Block\r\n    else:\r\n        raise ValueError('Decoder block type should be in (\"upsampling\", \"transpose\"). '\r\n                         'Got: {}'.format(decoder_block_type))\r\n\r\n    backbone = Backbones.get_backbone(\r\n        backbone_name,\r\n        input_shape=input_shape,\r\n        weights=encoder_weights,\r\n        include_top=False,\r\n        **kwargs,\r\n    )\r\n\r\n    if encoder_features == 'default':\r\n        encoder_features = Backbones.get_feature_layers(backbone_name, n=4)\r\n\r\n    model = build_unet(\r\n        backbone=backbone,\r\n        decoder_block=decoder_block,\r\n        skip_connection_layers=encoder_features,\r\n        decoder_filters=decoder_filters,\r\n        classes=classes,\r\n        activation=activation,\r\n        n_upsample_blocks=len(decoder_filters),\r\n        use_batchnorm=decoder_use_batchnorm,\r\n    )\r\n\r\n    # lock encoder weights for fine-tuning\r\n    if encoder_freeze:\r\n        freeze_model(backbone, **kwargs)\r\n\r\n    # loading model weights\r\n    if weights is not None:\r\n        model.load_weights(weights)\r\n\r\n    return model\r\nfrom keras_applications import get_submodules_from_kwargs\r\n\r\n\r\ndef Conv2dBn(\r\n        filters,\r\n        kernel_size,\r\n        strides=(1, 1),\r\n        padding='valid',\r\n        data_format=None,\r\n        dilation_rate=(1, 1),\r\n        activation=None,\r\n        kernel_initializer='glorot_uniform',\r\n        bias_initializer='zeros',\r\n        kernel_regularizer=None,\r\n        bias_regularizer=None,\r\n        activity_regularizer=None,\r\n        kernel_constraint=None,\r\n        bias_constraint=None,\r\n        use_batchnorm=False,\r\n        **kwargs\r\n):\r\n    \"\"\"Extension of Conv2D layer with batchnorm\"\"\"\r\n\r\n    conv_name, act_name, bn_name = None, None, None\r\n    block_name = kwargs.pop('name', None)\r\n    backend, layers, models, keras_utils = get_submodules_from_kwargs(kwargs)\r\n\r\n    if block_name is not None:\r\n        conv_name = block_name + '_conv'\r\n\r\n    if block_name is not None and activation is not None:\r\n        act_str = activation.__name__ if callable(activation) else str(activation)\r\n        act_name = block_name + '_' + act_str\r\n\r\n    if block_name is not None and use_batchnorm:\r\n        bn_name = block_name + '_bn'\r\n\r\n    bn_axis = 3 if backend.image_data_format() == 'channels_last' else 1\r\n\r\n    def wrapper(input_tensor):\r\n\r\n        x = layers.Conv2D(\r\n            filters=filters,\r\n            kernel_size=kernel_size,\r\n            strides=strides,\r\n            padding=padding,\r\n            data_format=data_format,\r\n            dilation_rate=dilation_rate,\r\n            activation=None,\r\n            use_bias=not (use_batchnorm),\r\n            kernel_initializer=kernel_initializer,\r\n            bias_initializer=bias_initializer,\r\n            kernel_regularizer=kernel_regularizer,\r\n            bias_regularizer=bias_regularizer,\r\n            activity_regularizer=activity_regularizer,\r\n            kernel_constraint=kernel_constraint,\r\n            bias_constraint=bias_constraint,\r\n            name=conv_name,\r\n        )(input_tensor)\r\n\r\n        if use_batchnorm:\r\n            x = layers.BatchNormalization(axis=bn_axis, name=bn_name)(x)\r\n\r\n        if activation:\r\n            x = layers.Activation(activation, name=act_name)(x)\r\n\r\n        return x\r\n\r\n    return wrapper\r\nimport os\r\nimport functools\r\nfrom .__version__ import __version__\r\nfrom . import base\r\n\r\n_KERAS_FRAMEWORK_NAME = 'keras'\r\n_TF_KERAS_FRAMEWORK_NAME = 'tf.keras'\r\n\r\n_DEFAULT_KERAS_FRAMEWORK = _KERAS_FRAMEWORK_NAME\r\n_KERAS_FRAMEWORK = None\r\n_KERAS_BACKEND = None\r\n_KERAS_LAYERS = None\r\n_KERAS_MODELS = None\r\n_KERAS_UTILS = None\r\n_KERAS_LOSSES = None\r\n\r\n\r\ndef inject_global_losses(func):\r\n    @functools.wraps(func)\r\n    def wrapper(*args, **kwargs):\r\n        kwargs['losses'] = _KERAS_LOSSES\r\n        return func(*args, **kwargs)\r\n\r\n    return wrapper\r\n\r\n\r\ndef inject_global_submodules(func):\r\n    @functools.wraps(func)\r\n    def wrapper(*args, **kwargs):\r\n        kwargs['backend'] = _KERAS_BACKEND\r\n        kwargs['layers'] = _KERAS_LAYERS\r\n        kwargs['models'] = _KERAS_MODELS\r\n        kwargs['utils'] = _KERAS_UTILS\r\n        return func(*args, **kwargs)\r\n\r\n    return wrapper\r\n\r\n\r\ndef filter_kwargs(func):\r\n    @functools.wraps(func)\r\n    def wrapper(*args, **kwargs):\r\n        new_kwargs = {k: v for k, v in kwargs.items() if k in ['backend', 'layers', 'models', 'utils']}\r\n        return func(*args, **new_kwargs)\r\n\r\n    return wrapper\r\n\r\n\r\ndef framework():\r\n    \"\"\"Return name of Segmentation Models framework\"\"\"\r\n    return _KERAS_FRAMEWORK\r\n\r\n\r\ndef set_framework(name):\r\n    \"\"\"Set framework for Segmentation Models\r\n\r\n    Args:\r\n        name (str): one of ``keras``, ``tf.keras``, case insensitive.\r\n\r\n    Raises:\r\n        ValueError: in case of incorrect framework name.\r\n        ImportError: in case framework is not installed.\r\n\r\n    \"\"\"\r\n    name = name.lower()\r\n\r\n    if name == _KERAS_FRAMEWORK_NAME:\r\n        import keras\r\n        import efficientnet.keras  # init custom objects\r\n    elif name == _TF_KERAS_FRAMEWORK_NAME:\r\n        from tensorflow import keras\r\n        import efficientnet.tfkeras  # init custom objects\r\n    else:\r\n        raise ValueError('Not correct module name `{}`, use `{}` or `{}`'.format(\r\n            name, _KERAS_FRAMEWORK_NAME, _TF_KERAS_FRAMEWORK_NAME))\r\n\r\n    global _KERAS_BACKEND, _KERAS_LAYERS, _KERAS_MODELS\r\n    global _KERAS_UTILS, _KERAS_LOSSES, _KERAS_FRAMEWORK\r\n\r\n    _KERAS_FRAMEWORK = name\r\n    _KERAS_BACKEND = keras.backend\r\n    _KERAS_LAYERS = keras.layers\r\n    _KERAS_MODELS = keras.models\r\n    _KERAS_UTILS = keras.utils\r\n    _KERAS_LOSSES = keras.losses\r\n\r\n    # allow losses/metrics get keras submodules\r\n    base.KerasObject.set_submodules(\r\n        backend=keras.backend,\r\n        layers=keras.layers,\r\n        models=keras.models,\r\n        utils=keras.utils,\r\n    )\r\n\r\n\r\n# set default framework\r\n_framework = os.environ.get('SM_FRAMEWORK', _DEFAULT_KERAS_FRAMEWORK)\r\ntry:\r\n    set_framework(_framework)\r\nexcept ImportError:\r\n    other = _TF_KERAS_FRAMEWORK_NAME if _framework == _KERAS_FRAMEWORK_NAME else _KERAS_FRAMEWORK_NAME\r\n    set_framework(other)\r\n\r\nprint('Segmentation Models: using `{}` framework.'.format(_KERAS_FRAMEWORK))\r\n\r\n# import helper modules\r\nfrom . import losses\r\nfrom . import metrics\r\nfrom . import utils\r\n\r\n# wrap segmentation models with framework modules\r\nfrom .backbones.backbones_factory import Backbones\r\nfrom .models.unet import Unet as _Unet\r\nfrom .models.pspnet import PSPNet as _PSPNet\r\nfrom .models.linknet import Linknet as _Linknet\r\nfrom .models.fpn import FPN as _FPN\r\n\r\nUnet = inject_global_submodules(_Unet)\r\nPSPNet = inject_global_submodules(_PSPNet)\r\nLinknet = inject_global_submodules(_Linknet)\r\nFPN = inject_global_submodules(_FPN)\r\nget_available_backbone_names = Backbones.models_names\r\n\r\n\r\ndef get_preprocessing(name):\r\n    preprocess_input = Backbones.get_preprocessing(name)\r\n    # add bakcend, models, layers, utils submodules in kwargs\r\n    preprocess_input = inject_global_submodules(preprocess_input)\r\n    # delete other kwargs\r\n    # keras-applications preprocessing raise an error if something\r\n    # except `backend`, `layers`, `models`, `utils` passed in kwargs\r\n    preprocess_input = filter_kwargs(preprocess_input)\r\n    return preprocess_input\r\n\r\n\r\n__all__ = [\r\n    'Unet', 'PSPNet', 'FPN', 'Linknet',\r\n    'set_framework', 'framework',\r\n    'get_preprocessing', 'get_available_backbone_names',\r\n    'losses', 'metrics', 'utils',\r\n    '__version__',\r\n]\r\nimport copy\r\nimport efficientnet.model as eff\r\nfrom classification_models.models_factory import ModelsFactory\r\n\r\nfrom . import inception_resnet_v2 as irv2\r\nfrom . import inception_v3 as iv3\r\n\r\n\r\nclass BackbonesFactory(ModelsFactory):\r\n    _default_feature_layers = {\r\n\r\n        # List of layers to take features from backbone in the following order:\r\n        # (x16, x8, x4, x2, x1) - `x4` mean that features has 4 times less spatial\r\n        # resolution (Height x Width) than input image.\r\n\r\n        # VGG\r\n        'vgg16': ('block5_conv3', 'block4_conv3', 'block3_conv3', 'block2_conv2', 'block1_conv2'),\r\n        'vgg19': ('block5_conv4', 'block4_conv4', 'block3_conv4', 'block2_conv2', 'block1_conv2'),\r\n\r\n        # ResNets\r\n        'resnet18': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'resnet34': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'resnet50': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'resnet101': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'resnet152': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n\r\n        # ResNeXt\r\n        'resnext50': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'resnext101': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n\r\n        # Inception\r\n        'inceptionv3': (228, 86, 16, 9),\r\n        'inceptionresnetv2': (594, 260, 16, 9),\r\n\r\n        # DenseNet\r\n        'densenet121': (311, 139, 51, 4),\r\n        'densenet169': (367, 139, 51, 4),\r\n        'densenet201': (479, 139, 51, 4),\r\n\r\n        # SE models\r\n        'seresnet18': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'seresnet34': ('stage4_unit1_relu1', 'stage3_unit1_relu1', 'stage2_unit1_relu1', 'relu0'),\r\n        'seresnet50': (246, 136, 62, 4),\r\n        'seresnet101': (552, 136, 62, 4),\r\n        'seresnet152': (858, 208, 62, 4),\r\n        'seresnext50': (1078, 584, 254, 4),\r\n        'seresnext101': (2472, 584, 254, 4),\r\n        'senet154': (6884, 1625, 454, 12),\r\n\r\n        # Mobile Nets\r\n        'mobilenet': ('conv_pw_11_relu', 'conv_pw_5_relu', 'conv_pw_3_relu', 'conv_pw_1_relu'),\r\n        'mobilenetv2': ('block_13_expand_relu', 'block_6_expand_relu', 'block_3_expand_relu',\r\n                        'block_1_expand_relu'),\r\n\r\n        # EfficientNets\r\n        'efficientnetb0': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb1': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb2': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb3': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb4': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb5': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb6': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n        'efficientnetb7': ('block6a_expand_activation', 'block4a_expand_activation',\r\n                           'block3a_expand_activation', 'block2a_expand_activation'),\r\n\r\n    }\r\n\r\n    _models_update = {\r\n        'inceptionresnetv2': [irv2.InceptionResNetV2, irv2.preprocess_input],\r\n        'inceptionv3': [iv3.InceptionV3, iv3.preprocess_input],\r\n\r\n        'efficientnetb0': [eff.EfficientNetB0, eff.preprocess_input],\r\n        'efficientnetb1': [eff.EfficientNetB1, eff.preprocess_input],\r\n        'efficientnetb2': [eff.EfficientNetB2, eff.preprocess_input],\r\n        'efficientnetb3': [eff.EfficientNetB3, eff.preprocess_input],\r\n        'efficientnetb4': [eff.EfficientNetB4, eff.preprocess_input],\r\n        'efficientnetb5': [eff.EfficientNetB5, eff.preprocess_input],\r\n        'efficientnetb6': [eff.EfficientNetB6, eff.preprocess_input],\r\n        'efficientnetb7': [eff.EfficientNetB7, eff.preprocess_input],\r\n    }\r\n\r\n    # currently not supported\r\n    _models_delete = ['resnet50v2', 'resnet101v2', 'resnet152v2',\r\n                      'nasnetlarge', 'nasnetmobile', 'xception']\r\n\r\n    @property\r\n    def models(self):\r\n        all_models = copy.copy(self._models)\r\n        all_models.update(self._models_update)\r\n        for k in self._models_delete:\r\n            del all_models[k]\r\n        return all_models\r\n\r\n    def get_backbone(self, name, *args, **kwargs):\r\n        model_fn, _ = self.get(name)\r\n        model = model_fn(*args, **kwargs)\r\n        return model\r\n\r\n    def get_feature_layers(self, name, n=5):\r\n        return self._default_feature_layers[name][:n]\r\n\r\n    def get_preprocessing(self, name):\r\n        return self.get(name)[1]\r\n\r\n\r\nBackbones = BackbonesFactory()\r\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content requirements.txt; Get-Content segmentation_models/models/unet.py; Get-Content segmentation_models/models/_common_blocks.py; Get-Content segmentation_models/__init__.py; Get-Content segmentation_models/backbones/backbones_factory.py'",
+          "commandActions": [
+            {
+              "command": "Get-Content requirements.txt; Get-Content segmentation_models/models/unet.py; Get-Content segmentation_models/models/_common_blocks.py; Get-Content segmentation_models/__init__.py; Get-Content segmentation_models/backbones/backbones_factory.py",
+              "type": "unknown"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master",
+          "durationMs": 1229,
+          "exitCode": 0,
+          "id": "exec-24a26b96-9afc-4a6d-a308-df6b249a34a8",
+          "pluginId": null,
+          "processId": "56785",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "completed",
+          "type": "commandExecution"
+        },
+        {
+          "aggregatedOutput": "3.11.17 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:16:54) [MSC v.1942 64 bit (AMD64)]\r\n[('numpy', '2.4.6'), ('onnx', '1.23.2'), ('onnxruntime', '1.31.0'), ('onnxscript', '0.7.2'), ('onnx-ir', '1.1.0')]\r\n#!/usr/bin/env python\r\n# -*- coding: utf-8 -*-\r\n\r\n# Note: To use the 'upload' functionality of this file, you must:\r\n#   $ pip install twine\r\n\r\nimport io\r\nimport os\r\nimport sys\r\nfrom shutil import rmtree\r\n\r\nfrom setuptools import find_packages, setup, Command\r\n\r\n# Package meta-data.\r\nNAME = 'segmentation_models'\r\nDESCRIPTION = 'Image segmentation models with pre-trained backbones with Keras.'\r\nURL = 'https://github.com/qubvel/segmentation_models'\r\nEMAIL = 'qubvel@gmail.com'\r\nAUTHOR = 'Pavel Yakubovskiy'\r\nREQUIRES_PYTHON = '>=3.0.0'\r\nVERSION = None\r\n\r\n# The rest you shouldn't have to touch too much :)\r\n# ------------------------------------------------\r\n# Except, perhaps the License and Trove Classifiers!\r\n# If you do change the License, remember to change the Trove Classifier for that!\r\n\r\nhere = os.path.abspath(os.path.dirname(__file__))\r\n\r\n# What packages are required for this module to be executed?\r\ntry:\r\n    with open(os.path.join(here, 'requirements.txt'), encoding='utf-8') as f:\r\n        REQUIRED = f.read().split('\\n')\r\nexcept:\r\n    REQUIRED = []\r\n\r\n# What packages are optional?\r\nEXTRAS = {\r\n    'tests': ['pytest', 'scikit-image'],\r\n}\r\n\r\n# Import the README and use it as the long-description.\r\n# Note: this will only work if 'README.md' is present in your MANIFEST.in file!\r\ntry:\r\n    with io.open(os.path.join(here, 'README.md'), encoding='utf-8') as f:\r\n        long_description = '\\n' + f.read()\r\nexcept FileNotFoundError:\r\n    long_description = DESCRIPTION\r\n\r\n# Load the package's __version__.py module as a dictionary.\r\nabout = {}\r\nif not VERSION:\r\n    with open(os.path.join(here, NAME, '__version__.py')) as f:\r\n        exec(f.read(), about)\r\nelse:\r\n    about['__version__'] = VERSION\r\n\r\n\r\nclass UploadCommand(Command):\r\n    \"\"\"Support setup.py upload.\"\"\"\r\n\r\n    description = 'Build and publish the package.'\r\n    user_options = []\r\n\r\n    @staticmethod\r\n    def status(s):\r\n        \"\"\"Prints things in bold.\"\"\"\r\n        print(s)\r\n\r\n    def initialize_options(self):\r\n        pass\r\n\r\n    def finalize_options(self):\r\n        pass\r\n\r\n    def run(self):\r\n        try:\r\n            self.status('Removing previous builds...')\r\n            rmtree(os.path.join(here, 'dist'))\r\n        except OSError:\r\n            pass\r\n\r\n        self.status('Building Source and Wheel (universal) distribution...')\r\n        os.system('{0} setup.py sdist bdist_wheel --universal'.format(sys.executable))\r\n\r\n        self.status('Uploading the package to PyPI via Twine...')\r\n        os.system('twine upload dist/*')\r\n\r\n        self.status('Pushing git tags...')\r\n        os.system('git tag v{0}'.format(about['__version__']))\r\n        os.system('git push --tags')\r\n\r\n        sys.exit()\r\n\r\n\r\n# Where the magic happens:\r\nsetup(\r\n    name=NAME,\r\n    version=about['__version__'],\r\n    description=DESCRIPTION,\r\n    long_description=long_description,\r\n    long_description_content_type='text/x-rst',\r\n    author=AUTHOR,\r\n    author_email=EMAIL,\r\n    python_requires=REQUIRES_PYTHON,\r\n    url=URL,\r\n    packages=find_packages(exclude=('tests', 'docs', 'images', 'examples')),\r\n    # If your package is a single module, use this instead of 'packages':\r\n    # py_modules=['mypackage'],\r\n\r\n    # entry_points={\r\n    #     'console_scripts': ['mycli=mymodule:cli'],\r\n    # },\r\n    install_requires=REQUIRED,\r\n    extras_require=EXTRAS,\r\n    include_package_data=True,\r\n    license='MIT',\r\n    classifiers=[\r\n        # Trove classifiers\r\n        # Full list: https://pypi.python.org/pypi?%3Aaction=list_classifiers\r\n        'License :: OSI Approved :: MIT License',\r\n        'Programming Language :: Python',\r\n        'Programming Language :: Python :: 3',\r\n        'Programming Language :: Python :: Implementation :: CPython',\r\n        'Programming Language :: Python :: Implementation :: PyPy'\r\n    ],\r\n    # $ setup.py publish support.\r\n    cmdclass={\r\n        'upload': UploadCommand,\r\n    },\r\n)\r\nimport os\r\nimport pytest\r\nimport random\r\nimport six\r\nimport numpy as np\r\n\r\nimport segmentation_models as sm\r\nfrom segmentation_models import Unet\r\nfrom segmentation_models import Linknet\r\nfrom segmentation_models import PSPNet\r\nfrom segmentation_models import FPN\r\nfrom segmentation_models import get_available_backbone_names\r\n\r\nif sm.framework() == sm._TF_KERAS_FRAMEWORK_NAME:\r\n    from tensorflow import keras\r\nelif sm.framework() == sm._KERAS_FRAMEWORK_NAME:\r\n    import keras\r\nelse:\r\n    raise ValueError('Incorrect framework {}'.format(sm.framework()))\r\n\r\ndef get_backbones():\r\n    is_travis = os.environ.get('TRAVIS', False)\r\n    exclude = ['senet154', 'efficientnetb6', 'efficientnetb7']\r\n    backbones = get_available_backbone_names()\r\n\r\n    if is_travis:\r\n        backbones = [b for b in backbones if b not in exclude]\r\n    return backbones\r\n\r\n\r\nBACKBONES = get_backbones()\r\n\r\n\r\ndef _select_names(names):\r\n    is_full = os.environ.get('FULL_TEST', False)\r\n    if not is_full:\r\n        return [random.choice(names)]\r\n    else:\r\n        return names\r\n\r\n\r\ndef keras_test(func):\r\n    \"\"\"Function wrapper to clean up after TensorFlow tests.\r\n    # Arguments\r\n        func: test function to clean up after.\r\n    # Returns\r\n        A function wrapping the input function.\r\n    \"\"\"\r\n    @six.wraps(func)\r\n    def wrapper(*args, **kwargs):\r\n        output = func(*args, **kwargs)\r\n        keras.backend.clear_session()\r\n        return output\r\n    return wrapper\r\n\r\n\r\n@keras_test\r\ndef _test_none_shape(model_fn, backbone, *args, **kwargs):\r\nsegmentation_models\\models\\_common_blocks.py\nrequirements.txt\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"& 'C:\\\\anaconda\\\\envs\\\\ComputationalGraphExtractor_agent\\\\python.exe' -c \\\"import sys, importlib.metadata as m; print(sys.version); print([(d.metadata['Name'],d.version) for d in m.distributions() if any(s in d.metadata['Name'].lower() for s in ['tensorflow','keras','onnx','efficientnet','image-class','numpy'])])\\\"; Get-Content setup.py; Get-Content tests/test_models.py -TotalCount 58; rg --files -g AGENTS.md -g '*requirements*' -g '*lock*'\"",
+          "commandActions": [
+            {
+              "command": "& 'C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe' -c \"import sys, importlib.metadata as m; print(sys.version); print([(d.metadata['Name'],d.version) for d in m.distributions() if any(s in d.metadata['Name'].lower() for s in ['tensorflow','keras','onnx','efficientnet','image-class','numpy'])])\"; Get-Content setup.py; Get-Content tests/test_models.py -TotalCount 58; rg --files -g AGENTS.md -g '*requirements*' -g '*lock*'",
+              "type": "unknown"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master",
+          "durationMs": 1645,
+          "exitCode": 0,
+          "id": "exec-cb03dc70-97c6-4cfd-b06d-259a507e6930",
+          "pluginId": null,
+          "processId": "37607",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "completed",
+          "type": "commandExecution"
+        },
+        {
+          "aggregatedOutput": "from keras_applications import get_submodules_from_kwargs\r\n\r\n\r\ndef freeze_model(model, **kwargs):\r\n    \"\"\"Set all layers non trainable, excluding BatchNormalization layers\"\"\"\r\n    _, layers, _, _ = get_submodules_from_kwargs(kwargs)\r\n    for layer in model.layers:\r\n        if not isinstance(layer, layers.BatchNormalization):\r\n            layer.trainable = False\r\n    return\r\n\r\n\r\ndef filter_keras_submodules(kwargs):\r\n    \"\"\"Selects only arguments that define keras_application submodules. \"\"\"\r\n    submodule_keys = kwargs.keys() & {'backend', 'layers', 'models', 'utils'}\r\n    return {key: kwargs[key] for key in submodule_keys}\r\nfrom .objects import KerasObject, Loss, Metric\r\nfrom . import functional\r\nclass KerasObject:\r\n    _backend = None\r\n    _models = None\r\n    _layers = None\r\n    _utils = None\r\n\r\n    def __init__(self, name=None):\r\n        if (self.backend is None or\r\n                self.utils is None or\r\n                self.models is None or\r\n                self.layers is None):\r\n            raise RuntimeError('You cannot use `KerasObjects` with None submodules.')\r\n\r\n        self._name = name\r\n\r\n    @property\r\n    def __name__(self):\r\n        if self._name is None:\r\n            return self.__class__.__name__\r\n        return self._name\r\n\r\n    @property\r\n    def name(self):\r\n        return self.__name__\r\n\r\n    @name.setter\r\n    def name(self, name):\r\n        self._name = name\r\n\r\n    @classmethod\r\n    def set_submodules(cls, backend, layers, models, utils):\r\n        cls._backend = backend\r\n        cls._layers = layers\r\n        cls._models = models\r\n        cls._utils = utils\r\n\r\n    @property\r\n    def submodules(self):\r\n        return {\r\n            'backend': self.backend,\r\n            'layers': self.layers,\r\n            'models': self.models,\r\n            'utils': self.utils,\r\n        }\r\n\r\n    @property\r\n    def backend(self):\r\n        return self._backend\r\n\r\n    @property\r\n    def layers(self):\r\n        return self._layers\r\n\r\n    @property\r\n    def models(self):\r\n        return self._models\r\n\r\n    @property\r\n    def utils(self):\r\n        return self._utils\r\n\r\n\r\nclass Metric(KerasObject):\r\n    pass\r\n\r\n\r\nclass Loss(KerasObject):\r\n\r\n    def __add__(self, other):\r\n        if isinstance(other, Loss):\r\n            return SumOfLosses(self, other)\r\n        else:\r\n            raise ValueError('Loss should be inherited from `Loss` class')\r\n\r\n    def __radd__(self, other):\r\n        return self.__add__(other)\r\n\r\n    def __mul__(self, value):\r\n        if isinstance(value, (int, float)):\r\n            return MultipliedLoss(self, value)\r\n        else:\r\n            raise ValueError('Loss should be inherited from `BaseLoss` class')\r\n\r\n    def __rmul__(self, other):\r\n        return self.__mul__(other)\r\n\r\n\r\nclass MultipliedLoss(Loss):\r\n\r\n    def __init__(self, loss, multiplier):\r\n\r\n        # resolve name\r\n        if len(loss.__name__.split('+')) > 1:\r\n            name = '{}({})'.format(multiplier, loss.__name__)\r\n        else:\r\n            name = '{}{}'.format(multiplier, loss.__name__)\r\n        super().__init__(name=name)\r\n        self.loss = loss\r\n        self.multiplier = multiplier\r\n\r\n    def __call__(self, gt, pr):\r\n        return self.multiplier * self.loss(gt, pr)\r\n\r\n\r\nclass SumOfLosses(Loss):\r\n\r\n    def __init__(self, l1, l2):\r\n        name = '{}_plus_{}'.format(l1.__name__, l2.__name__)\r\n        super().__init__(name=name)\r\n        self.l1 = l1\r\n        self.l2 = l2\r\n\r\n    def __call__(self, gt, pr):\r\n        return self.l1(gt, pr) + self.l2(gt, pr)\r\nsegmentation_models\\losses.py:1:from .base import Loss\nsegmentation_models\\losses.py:2:from .base import functional as F\nsegmentation_models\\__init__.py:1:import os\nsegmentation_models\\__init__.py:2:import functools\nsegmentation_models\\__init__.py:3:from .__version__ import __version__\nsegmentation_models\\__init__.py:4:from . import base\nsegmentation_models\\__init__.py:106:from . import losses\nsegmentation_models\\__init__.py:107:from . import metrics\nsegmentation_models\\__init__.py:108:from . import utils\nsegmentation_models\\__init__.py:111:from .backbones.backbones_factory import Backbones\nsegmentation_models\\__init__.py:112:from .models.unet import Unet as _Unet\nsegmentation_models\\__init__.py:113:from .models.pspnet import PSPNet as _PSPNet\nsegmentation_models\\__init__.py:114:from .models.linknet import Linknet as _Linknet\nsegmentation_models\\__init__.py:115:from .models.fpn import FPN as _FPN\nsegmentation_models\\utils.py:3:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\utils.py:4:from . import inject_global_submodules\nsegmentation_models\\metrics.py:1:from .base import Metric\nsegmentation_models\\metrics.py:2:from .base import functional as F\nsegmentation_models\\base\\__init__.py:1:from .objects import KerasObject, Loss, Metric\nsegmentation_models\\base\\__init__.py:2:from . import functional\nsegmentation_models\\models\\pspnet.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\models\\pspnet.py:3:from ._common_blocks import Conv2dBn\nsegmentation_models\\models\\pspnet.py:4:from ._utils import freeze_model, filter_keras_submodules\nsegmentation_models\\models\\pspnet.py:5:from ..backbones.backbones_factory import Backbones\nsegmentation_models\\models\\fpn.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\models\\fpn.py:3:from ._common_blocks import Conv2dBn\nsegmentation_models\\models\\fpn.py:4:from ._utils import freeze_model, filter_keras_submodules\nsegmentation_models\\models\\fpn.py:5:from ..backbones.backbones_factory import Backbones\nsegmentation_models\\models\\unet.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\models\\unet.py:3:from ._common_blocks import Conv2dBn\nsegmentation_models\\models\\unet.py:4:from ._utils import freeze_model, filter_keras_submodules\nsegmentation_models\\models\\unet.py:5:from ..backbones.backbones_factory import Backbones\nsegmentation_models\\models\\linknet.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\models\\linknet.py:3:from ._common_blocks import Conv2dBn\nsegmentation_models\\models\\linknet.py:4:from ._utils import freeze_model, filter_keras_submodules\nsegmentation_models\\models\\linknet.py:5:from ..backbones.backbones_factory import Backbones\nsegmentation_models\\models\\_common_blocks.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\backbones\\backbones_factory.py:1:import copy\nsegmentation_models\\backbones\\backbones_factory.py:2:import efficientnet.model as eff\nsegmentation_models\\backbones\\backbones_factory.py:3:from classification_models.models_factory import ModelsFactory\nsegmentation_models\\backbones\\backbones_factory.py:5:from . import inception_resnet_v2 as irv2\nsegmentation_models\\backbones\\backbones_factory.py:6:from . import inception_v3 as iv3\nsegmentation_models\\models\\_utils.py:1:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\backbones\\inception_resnet_v2.py:13:from __future__ import absolute_import\nsegmentation_models\\backbones\\inception_resnet_v2.py:14:from __future__ import division\nsegmentation_models\\backbones\\inception_resnet_v2.py:15:from __future__ import print_function\nsegmentation_models\\backbones\\inception_resnet_v2.py:17:import os\nsegmentation_models\\backbones\\inception_resnet_v2.py:19:from keras_applications import imagenet_utils\nsegmentation_models\\backbones\\inception_resnet_v2.py:20:from keras_applications import get_submodules_from_kwargs\nsegmentation_models\\backbones\\inception_v3.py:9:from __future__ import absolute_import\nsegmentation_models\\backbones\\inception_v3.py:10:from __future__ import division\nsegmentation_models\\backbones\\inception_v3.py:11:from __future__ import print_function\nsegmentation_models\\backbones\\inception_v3.py:13:import os\nsegmentation_models\\backbones\\inception_v3.py:15:from keras_applications import imagenet_utils\nsegmentation_models\\backbones\\inception_v3.py:16:from keras_applications import get_submodules_from_kwargs\n119:    preprocess_input = sm.get_preprocessing(BACKBONE)\n124:    # preprocess input\n125:    x_train = preprocess_input(x_train)\n126:    x_val = preprocess_input(x_val)\n",
+          "command": "\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content segmentation_models/models/_utils.py; Get-Content segmentation_models/base/__init__.py; Get-Content segmentation_models/base/objects.py; rg -n '\"'^(import|from)'\"' segmentation_models; rg -n 'preprocess|256|32' README.rst; rg --files -g '*.h5' -g '*.hdf5' -g '*.ckpt*' -g '*.pb'\"",
+          "commandActions": [
+            {
+              "command": "Get-Content segmentation_models/models/_utils.py; Get-Content segmentation_models/base/__init__.py; Get-Content segmentation_models/base/objects.py; rg -n '^(import|from)' segmentation_models; rg -n 'preprocess|256|32' README.rst; rg --files -g '*.h5' -g '*.hdf5' -g '*.ckpt*' -g '*.pb'",
+              "type": "unknown"
+            }
+          ],
+          "cwd": "D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master",
+          "durationMs": 1369,
+          "exitCode": 1,
+          "id": "exec-371afd94-f5cc-45a0-9a36-da52c6c04835",
+          "pluginId": null,
+          "processId": "19485",
+          "scriptPath": null,
+          "source": "unifiedExecStartup",
+          "status": "failed",
+          "type": "commandExecution"
+        }
+      ],
+      "execution": {
+        "steps": [
+          {
+            "stage": "install",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "-m",
+              "pip",
+              "install",
+              "--disable-pip-version-check",
+              "numpy",
+              "onnx",
+              "onnxruntime",
+              "networkx>=3.4",
+              "tensorflow==2.15.1",
+              "keras==2.15.0",
+              "keras-applications==1.0.8",
+              "image-classifiers==1.0.0",
+              "efficientnet==1.1.1",
+              "tf2onnx==1.16.1",
+              "numpy==1.26.4",
+              "onnx==1.16.2",
+              "protobuf==3.20.3",
+              "onnxruntime>=1.17"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\install_1.log",
+            "returncode": 0
+          },
+          {
+            "stage": "export",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\recovered_export.py"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\export_1.log",
+            "returncode": 0
+          },
+          {
+            "stage": "validation",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_validation.py",
+              "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\validation_1.log",
+            "returncode": 0
+          },
+          {
+            "stage": "dag",
+            "command": [
+              "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+              "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_to_dag.py",
+              "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx"
+            ],
+            "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\dag_1.log",
+            "returncode": 0
+          }
+        ],
+        "verification": {
+          "onnx_checker": "passed",
+          "numerical_comparison": "passed",
+          "provider": "CPUExecutionProvider",
+          "rtol": 0.0001,
+          "atol": 1e-05,
+          "sample_count": 12,
+          "cases": [
+            {
+              "case_id": "case0",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 0
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 0.0
+                }
+              ]
+            },
+            {
+              "case_id": "case1",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 3072
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.1920928955078125e-07
+                }
+              ]
+            },
+            {
+              "case_id": "case10",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    32,
+                    64,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 6144
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    32,
+                    64,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 3.6656856536865234e-06
+                }
+              ]
+            },
+            {
+              "case_id": "case11",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    2,
+                    64,
+                    96,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 36864
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    2,
+                    64,
+                    96,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 3.516674041748047e-06
+                }
+              ]
+            },
+            {
+              "case_id": "case2",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    2,
+                    32,
+                    64,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 12288
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    2,
+                    32,
+                    64,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case3",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    64,
+                    32,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 6144
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    64,
+                    32,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.1920928955078125e-07
+                }
+              ]
+            },
+            {
+              "case_id": "case4",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    64,
+                    64,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 12288
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    64,
+                    64,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case5",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    64,
+                    96,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 18271
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    64,
+                    96,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case6",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    96,
+                    64,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 9216
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    96,
+                    64,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case7",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    64,
+                    64,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 3
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    64,
+                    64,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 5.960464477539063e-08
+                }
+              ]
+            },
+            {
+              "case_id": "case8",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    256,
+                    256,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 196608
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    256,
+                    256,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 3.635883331298828e-06
+                }
+              ]
+            },
+            {
+              "case_id": "case9",
+              "inputs": [
+                {
+                  "name": "image",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    3
+                  ],
+                  "dtype": "float32",
+                  "nonzero_count": 3072
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "Identity:0",
+                  "shape": [
+                    1,
+                    32,
+                    32,
+                    1
+                  ],
+                  "dtype": "float32",
+                  "max_absolute_error": 1.1920928955078125e-06
+                }
+              ]
+            }
+          ],
+          "scope": "仅验证所列样本上的数值一致性；不保证全部输入、分支或动态形状等价，不评估预测准确率和运行性能"
+        },
+        "dag": {
+          "dag_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.dag.json",
+          "node_count": 111,
+          "edge_count": 124
+        },
+        "onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx",
+        "sample_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.validation.npz"
+      }
+    }
+  ],
+  "result": {
+    "status": "ready",
+    "reason": "已准备一次执行尝试，尚未安装、导入项目或执行验证。选择源码默认的 VGG16 Unet：编码器 include_top=False，四个跳接取 block5_conv3、block4_conv3、block3_conv3、block2_conv2；两个中心卷积块各 512 通道，五级上采样解码器通道为 256/128/64/32/16，保留 BatchNormalization，输出单通道 sigmoid。依据为 models/unet.py、_common_blocks.py、_utils.py、backbones/backbones_factory.py、框架注入入口及 tests/test_models.py；外部工厂继续映射到 keras-applications 的真实 VGG16 实现，参见 [ModelsFactory](https://raw.githubusercontent.com/qubvel/classification_models/master/classification_models/models_factory.py) 和 [VGG16 源码](https://raw.githubusercontent.com/keras-team/keras-applications/1.0.8/keras_applications/vgg16.py)。使用测试明确允许的 encoder_weights=None、weights=None，固定种子调用原实现初始化参数，包括 BN 默认状态；未恢复训练模型的预测能力。输入采用源码默认 NHWC float32、动态 batch/高/宽，合法高宽至少 32 且为 32 的倍数。导出覆盖完整模型前向计算，不含损失、训练或图外预处理。环境检查显示当前为 Python 3.11；选用 TensorFlow 2.15.1/Keras 2.15，避免旧项目进入 Keras 3，原项目依赖依 requirements.txt 固定，efficientnet 使用 1.1.1 而非过时安装文档中的 1.0.0。转换采用 tf2onnx 1.16.1 的 from_function 和其支持范围上限 opset 18，依据 [转换器文档](https://raw.githubusercontent.com/onnx/tensorflow-onnx/v1.16.1/README.md)；固定 NumPy 1.26.4、ONNX 1.16.2 和 protobuf 3.20.3，使 TensorFlow 与转换器依赖兼容，protobuf 约束见 [转换器依赖声明](https://raw.githubusercontent.com/onnx/tensorflow-onnx/v1.16.1/setup.py)。脚本对同一模型以 training=False 计算十二组参考输出，涵盖测试中的 32×32 与 256×256 尺寸、合法矩形、batch 1/2、零/一、随机正负值、梯度、棋盘、脉冲和经原项目 VGG16 预处理的合成 RGB 图像。预处理后的张量直接作为 ONNX 输入保存；不声称测量了分支覆盖率，也不覆盖其他架构、转置卷积配置或训练路径。",
+    "command": [
+      "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+      "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\recovered_export.py"
+    ],
+    "dependencies": [
+      "tensorflow==2.15.1",
+      "keras==2.15.0",
+      "keras-applications==1.0.8",
+      "image-classifiers==1.0.0",
+      "efficientnet==1.1.1",
+      "tf2onnx==1.16.1",
+      "numpy==1.26.4",
+      "onnx==1.16.2",
+      "protobuf==3.20.3",
+      "onnxruntime>=1.17"
+    ],
+    "working_directory": "D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master",
+    "expected_onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx",
+    "generated_script": "import os\nimport sys\nfrom pathlib import Path\n\nROOT = Path(r'D:\\ComputationalGraphExtractor\\test_repos\\segmentation_models-master')\nOUTPUT = Path(r'D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx')\nos.environ['SM_FRAMEWORK'] = 'tf.keras'\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\nos.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'\nos.environ['TF_DETERMINISTIC_OPS'] = '1'\nsys.path.insert(0, str(ROOT))\nos.chdir(ROOT)\n\nimport numpy as np\nimport tensorflow as tf\nimport tf2onnx\nimport onnx\nimport segmentation_models as sm\n\n\ndef main():\n    if Path(sm.__file__).resolve().parent != (ROOT / 'segmentation_models').resolve():\n        raise RuntimeError('Imported segmentation_models from the wrong directory')\n    tf.keras.backend.clear_session()\n    tf.keras.backend.set_image_data_format('channels_last')\n    tf.keras.backend.set_floatx('float32')\n    tf.keras.utils.set_random_seed(20261203)\n    tf.config.experimental.enable_op_determinism()\n    model = sm.Unet(\n        backbone_name='vgg16', input_shape=(None, None, 3),\n        classes=1, activation='sigmoid', weights=None,\n        encoder_weights=None, encoder_freeze=False,\n        encoder_features='default', decoder_block_type='upsampling',\n        decoder_filters=(256, 128, 64, 32, 16),\n        decoder_use_batchnorm=True,\n    )\n    signature = [tf.TensorSpec([None, None, None, 3], tf.float32, name='image')]\n\n    @tf.function(input_signature=signature)\n    def forward(image):\n        return tf.identity(model(image, training=False), name='segmentation')\n\n    OUTPUT.parent.mkdir(parents=True, exist_ok=True)\n    graph, _ = tf2onnx.convert.from_function(\n        forward, input_signature=signature, opset=18,\n        output_path=str(OUTPUT),\n    )\n    onnx.checker.check_model(str(OUTPUT))\n    if len(graph.graph.input) != 1 or len(graph.graph.output) != 1:\n        raise RuntimeError('Expected exactly one ONNX input and one output')\n    inp = graph.graph.input[0]\n    out = graph.graph.output[0]\n    for value in (inp, out):\n        tensor = value.type.tensor_type\n        if tensor.elem_type != onnx.TensorProto.FLOAT:\n            raise RuntimeError('Expected float32 ONNX interface')\n        if len(tensor.shape.dim) != 4:\n            raise RuntimeError('Expected rank-four ONNX interface')\n        if any(d.HasField('dim_value') for d in tensor.shape.dim[:3]):\n            raise RuntimeError('Dynamic batch/spatial dimensions were not preserved')\n\n    rng = np.random.default_rng(20261203)\n    cases = []\n    cases.append(np.zeros((1, 32, 32, 3), dtype=np.float32))\n    cases.append(np.ones((1, 32, 32, 3), dtype=np.float32))\n    cases.append(rng.uniform(0, 1, (2, 32, 64, 3)).astype(np.float32))\n    cases.append(rng.uniform(-1, 1, (1, 64, 32, 3)).astype(np.float32))\n    cases.append(rng.normal(0, 0.5, (1, 64, 64, 3)).astype(np.float32))\n\n    yy, xx = np.meshgrid(np.linspace(0, 1, 64, dtype=np.float32),\n                         np.linspace(0, 1, 96, dtype=np.float32), indexing='ij')\n    cases.append(np.stack([xx, yy, (xx + yy) * 0.5], axis=-1)[None])\n    yy_i, xx_i = np.indices((96, 64))\n    board = ((yy_i + xx_i) % 2).astype(np.float32)\n    cases.append(np.stack([board, 1 - board, board * 0.5], axis=-1)[None])\n    impulse = np.zeros((1, 64, 64, 3), dtype=np.float32)\n    impulse[0, 32, 32, 0] = 1\n    impulse[0, 0, 0, 1] = 1\n    impulse[0, -1, -1, 2] = 1\n    cases.append(impulse)\n\n    preprocess = sm.get_preprocessing('vgg16')\n    rgb = rng.integers(0, 256, size=(1, 256, 256, 3)).astype(np.float32)\n    cases.append(np.asarray(preprocess(rgb.copy()), dtype=np.float32))\n    cases.append(np.asarray(preprocess(np.zeros((1, 32, 32, 3), dtype=np.float32)), dtype=np.float32))\n    cases.append(np.asarray(preprocess(np.full((1, 32, 64, 3), 255, dtype=np.float32)), dtype=np.float32))\n    bands = np.zeros((2, 64, 96, 3), dtype=np.float32)\n    bands[0, :, :32, 0] = 255\n    bands[0, :, 32:64, 1] = 255\n    bands[0, :, 64:, 2] = 255\n    bands[1] = 255 - bands[0]\n    cases.append(np.asarray(preprocess(bands.copy()), dtype=np.float32))\n\n    data = {}\n    for i, x in enumerate(cases):\n        x = np.ascontiguousarray(x, dtype=np.float32)\n        if x.ndim != 4 or x.shape[-1] != 3 or any(d < 32 or d % 32 for d in x.shape[1:3]):\n            raise RuntimeError('Invalid validation input shape')\n        # Reference comes directly from the original framework and model instance.\n        y = np.asarray(model(tf.convert_to_tensor(x), training=False).numpy(), dtype=np.float32)\n        if y.shape != x.shape[:-1] + (1,):\n            raise RuntimeError('Unexpected model output shape')\n        if not np.isfinite(x).all() or not np.isfinite(y).all():\n            raise RuntimeError('Non-finite validation values')\n        data[f'case{i}:input:{inp.name}'] = x\n        data[f'case{i}:output:{out.name}'] = y\n        print(f'case{i}: {x.shape} -> {y.shape}', flush=True)\n    np.savez(str(OUTPUT.with_suffix('.validation.npz')), **data)\n    print(f'Exported {OUTPUT}; saved {len(cases)} original-framework references', flush=True)\n\n\nif __name__ == '__main__':\n    main()\n",
+    "changes": [
+      "不修改原项目；新增宿主保存的导出入口，显式设置原项目 sys.path、工作目录和 SM_FRAMEWORK=tf.keras。",
+      "复用原 Unet、BackbonesFactory、Conv2dBn、解码器、框架注入及 VGG16 预处理实现，不重写模型。",
+      "以原测试支持的初始化权重模式替代默认 ImageNet 权重下载，保持默认结构与 BN 推理状态。",
+      "仅用 tf.function 适配转换接口并命名输出，training=False 固定推理语义，未增加模型包装类或改变核心运算。",
+      "导出动态 NHWC ONNX，并按实际图输入输出名称保存十二组原框架参考数组至 unet_vgg16.validation.npz。"
+    ],
+    "known_gaps": [
+      "ready 仅表示可开始执行尝试；依赖安装、转换和 ONNX Runtime CPU 数值比较均未执行。",
+      "tf2onnx 1.16.1 文档的 Python 测试范围到 3.10；当前 Python 3.11 的组合需由宿主实际确认，不能据此声称已验证兼容。",
+      "当前环境 NumPy 2.4.6 和 ONNX 1.23.2 需要按 dependencies 调整；此入口不使用已安装的 onnxscript。",
+      "外部 ModelsFactory 在线核对使用上游 master 源码；安装 image-classifiers 1.0.0 后仍需确认实际发行包的映射和接口。",
+      "目标是有默认配置依据的 VGG16 Unet，不代表仓库全部架构；未加载训练检查点，样本为合成输入，不验证分割准确率。"
+    ]
+  },
+  "thread_id": "01a23bdd-fcae-7363-8025-e87dea642b00",
+  "execution": {
+    "steps": [
+      {
+        "stage": "install",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "-m",
+          "pip",
+          "install",
+          "--disable-pip-version-check",
+          "numpy",
+          "onnx",
+          "onnxruntime",
+          "networkx>=3.4",
+          "tensorflow==2.15.1",
+          "keras==2.15.0",
+          "keras-applications==1.0.8",
+          "image-classifiers==1.0.0",
+          "efficientnet==1.1.1",
+          "tf2onnx==1.16.1",
+          "numpy==1.26.4",
+          "onnx==1.16.2",
+          "protobuf==3.20.3",
+          "onnxruntime>=1.17"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\install_1.log",
+        "returncode": 0
+      },
+      {
+        "stage": "export",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\recovered_export.py"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\export_1.log",
+        "returncode": 0
+      },
+      {
+        "stage": "validation",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_validation.py",
+          "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\validation_1.log",
+        "returncode": 0
+      },
+      {
+        "stage": "dag",
+        "command": [
+          "C:\\anaconda\\envs\\ComputationalGraphExtractor_agent\\python.exe",
+          "D:\\ComputationalGraphExtractor\\repo2paper_1113\\agent_workflow\\onnx_to_dag.py",
+          "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx"
+        ],
+        "log_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\dag_1.log",
+        "returncode": 0
+      }
+    ],
+    "verification": {
+      "onnx_checker": "passed",
+      "numerical_comparison": "passed",
+      "provider": "CPUExecutionProvider",
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "sample_count": 12,
+      "cases": [
+        {
+          "case_id": "case0",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                32,
+                32,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 0
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                32,
+                32,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 0.0
+            }
+          ]
+        },
+        {
+          "case_id": "case1",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                32,
+                32,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 3072
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                32,
+                32,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.1920928955078125e-07
+            }
+          ]
+        },
+        {
+          "case_id": "case10",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                32,
+                64,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 6144
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                32,
+                64,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 3.6656856536865234e-06
+            }
+          ]
+        },
+        {
+          "case_id": "case11",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                2,
+                64,
+                96,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 36864
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                2,
+                64,
+                96,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 3.516674041748047e-06
+            }
+          ]
+        },
+        {
+          "case_id": "case2",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                2,
+                32,
+                64,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 12288
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                2,
+                32,
+                64,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case3",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                64,
+                32,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 6144
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                64,
+                32,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.1920928955078125e-07
+            }
+          ]
+        },
+        {
+          "case_id": "case4",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                64,
+                64,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 12288
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                64,
+                64,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case5",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                64,
+                96,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 18271
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                64,
+                96,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case6",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                96,
+                64,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 9216
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                96,
+                64,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case7",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                64,
+                64,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 3
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                64,
+                64,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 5.960464477539063e-08
+            }
+          ]
+        },
+        {
+          "case_id": "case8",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                256,
+                256,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 196608
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                256,
+                256,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 3.635883331298828e-06
+            }
+          ]
+        },
+        {
+          "case_id": "case9",
+          "inputs": [
+            {
+              "name": "image",
+              "shape": [
+                1,
+                32,
+                32,
+                3
+              ],
+              "dtype": "float32",
+              "nonzero_count": 3072
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Identity:0",
+              "shape": [
+                1,
+                32,
+                32,
+                1
+              ],
+              "dtype": "float32",
+              "max_absolute_error": 1.1920928955078125e-06
+            }
+          ]
+        }
+      ],
+      "scope": "仅验证所列样本上的数值一致性；不保证全部输入、分支或动态形状等价，不评估预测准确率和运行性能"
+    },
+    "dag": {
+      "dag_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.dag.json",
+      "node_count": 111,
+      "edge_count": 124
+    },
+    "onnx_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.onnx",
+    "sample_path": "D:\\ComputationalGraphExtractor\\test_output\\scout_20261203_202235_402636\\unet_vgg16.validation.npz"
+  }
+}
