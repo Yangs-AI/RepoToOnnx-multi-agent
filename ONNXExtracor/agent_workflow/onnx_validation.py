@@ -42,7 +42,7 @@ def validate_onnx(onnx_path: Path):
                 if actual.shape != expected.shape or actual.dtype != expected.dtype:
                     raise ValueError(
                         f"样本 {case} 输出 {name} 形状或类型不一致："
-                        f"ONNX {actual.shape}/{actual.dtype}，PyTorch {expected.shape}/{expected.dtype}"
+                        f"ONNX {actual.shape}/{actual.dtype}，原框架参考输出 {expected.shape}/{expected.dtype}"
                     )
                 if np.issubdtype(actual.dtype, np.floating):
                     if not np.isfinite(actual).all() or not np.isfinite(expected).all():
