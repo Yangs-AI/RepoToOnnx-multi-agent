@@ -1,11 +1,15 @@
 import sys
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 from repo2paper_1113.agent_workflow.output_type import RecoveryResult, RouteDecision
+from repo2paper_1113.agent_workflow import export_recovery_agent as shared
 
 
 class RecoveryTests(unittest.TestCase):
@@ -42,6 +46,29 @@ class RecoveryTests(unittest.TestCase):
         data["known_gaps"] = []
         with self.assertRaises(ValueError):
             RecoveryResult.model_validate(data)
+
+    def test_execution_uses_task_environment_and_preserves_module_arguments(self):
+        plan = self.plan()
+        plan.command = [sys.executable, "-m", "export_model", "--size", "32"]
+        execution = {"steps": []}
+        installation = {"dependencies": None}
+        python = self.task / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        with patch.dict(os.environ, {"PYTHONHOME": "host-home", "PYTHONPATH": "host-packages"}):
+            with patch.object(shared.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout="{}", stderr="")) as run:
+                shared.execute_plan(plan, self.task, 1, execution, installation)
+                self.assertEqual(len(run.call_args_list), 4)
+                for call in run.call_args_list:
+                    self.assertEqual(call.args[0][0], str(python))
+                    env = call.kwargs["env"]
+                    self.assertNotIn("PYTHONHOME", env)
+                    self.assertNotIn("PYTHONPATH", env)
+                    self.assertEqual(env["PATH"].split(os.pathsep)[0], str(python.parent))
+                    self.assertEqual(env["VIRTUAL_ENV"], str(self.task / ".venv"))
+                self.assertEqual(run.call_args_list[1].args[0], [str(python), "-m", "export_model", "--size", "32"])
+                shared.execute_plan(plan, self.task, 2, execution, installation)
+                self.assertEqual(len(run.call_args_list), 7)
+            self.assertEqual(os.environ["PYTHONHOME"], "host-home")
+        self.assertEqual(plan.command[0], sys.executable)
 
     def test_blocked_can_keep_target_but_requires_gaps(self):
         data = dict(status="blocked", target_agent="dependency_recovery", reason="缺少必要配置", candidate_assessments=[], evidence_ids=[], known_gaps=["缺少必要配置"])

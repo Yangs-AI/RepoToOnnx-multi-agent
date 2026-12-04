@@ -19,6 +19,10 @@ from openai_codex.generated.v2_all import TurnStatus
 
 class DependencyTests(unittest.TestCase):
     def setUp(self):
+        builder = shared.venv.EnvBuilder
+        environment_builder = patch.object(shared.venv, "EnvBuilder", side_effect=lambda **kwargs: builder(with_pip=False, system_site_packages=True))
+        environment_builder.start()
+        self.addCleanup(environment_builder.stop)
         self.temporary = tempfile.TemporaryDirectory(dir=PROJECT_ROOT, prefix="dependency_test_")
         self.base = Path(self.temporary.name).resolve()
         self.assertTrue(self.base.is_relative_to(PROJECT_ROOT))
@@ -89,6 +93,8 @@ np.savez(output.with_suffix('.validation.npz'), **samples)
         self.assertIn("source:model.py:1:2", report["evidence_records"])
         self.assertEqual((self.task / "recovered_export.py").read_text(encoding="utf-8"), self.result["generated_script"])
         self.assertTrue((self.task / "model.onnx").exists())
+        self.assertTrue((self.task / "model.dag.json").exists())
+        self.assertEqual(report["execution"]["dag"]["dag_path"], str(self.task / "model.dag.json"))
         self.assertEqual((self.repo / "model.py").read_text(encoding="utf-8"), self.model_source)
         self.assertEqual(report["execution"]["verification"]["numerical_comparison"], "passed")
 
@@ -133,7 +139,7 @@ np.savez(output.with_suffix('.validation.npz'), **samples)
         self.assertIn("validation 失败", report["attempts"][0]["execution_error"])
         self.assertEqual(report["execution"]["verification"]["numerical_comparison"], "passed")
         self.assertEqual([step["stage"] for step in report["attempts"][0]["execution"]["steps"]], ["install", "export", "validation"])
-        self.assertEqual([step["stage"] for step in report["attempts"][1]["execution"]["steps"]], ["export", "validation"])
+        self.assertEqual([step["stage"] for step in report["attempts"][1]["execution"]["steps"]], ["export", "validation", "dag"])
 
     def test_host_errors_do_not_request_agent_retry(self):
         original_write = Path.write_text
@@ -169,6 +175,7 @@ np.savez(output.with_suffix('.validation.npz'), **samples)
                 SimpleNamespace(returncode=0, stdout="installed", stderr=""),
                 SimpleNamespace(returncode=0, stdout="exported", stderr=""),
                 SimpleNamespace(returncode=0, stdout='{"numerical_comparison": "passed"}', stderr=""),
+                SimpleNamespace(returncode=0, stdout='{"dag_path": "model.dag.json"}', stderr=""),
             ]
             report = self.run_mocked([json.dumps(self.result), json.dumps(self.result)])
         self.assertEqual(report["status"], "succeeded")
@@ -205,9 +212,6 @@ np.savez(output.with_suffix('.validation.npz'), **samples)
         self.assertIn("validation_error", report["attempts"][0])
 
     def test_missing_dependency_is_installed_then_exported(self):
-        environment = self.base / "environment"
-        subprocess.run([sys.executable, "-m", "venv", "--without-pip", "--system-site-packages", str(environment)], check=True)
-        python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         wheelhouse = self.base / "wheelhouse"
         wheelhouse.mkdir()
         package = "agent_workflow_fixture_dependency"
@@ -218,12 +222,11 @@ np.savez(output.with_suffix('.validation.npz'), **samples)
             wheel.writestr(info + "WHEEL", "Wheel-Version: 1.0\nGenerator: workflow-test\nRoot-Is-Purelib: true\nTag: py3-none-any\n")
             wheel.writestr(info + "RECORD", "")
         script = "from agent_workflow_fixture_dependency import adjust\n" + self.result["generated_script"].replace("reference = model(x)", "reference = model(adjust(x))")
-        first = dict(self.result, command=[str(python), self.result["command"][1]], generated_script=script)
+        first = dict(self.result, generated_script=script)
         unavailable = dict(first, dependencies=["agent-workflow-fixture-dependency==9.0"])
         fixed = dict(first, dependencies=["agent-workflow-fixture-dependency==1.0"])
         with patch.dict(os.environ, {"PIP_FIND_LINKS": str(wheelhouse)}):
-            with patch.object(shared, "sys", SimpleNamespace(executable=str(python))):
-                report = self.run_mocked([json.dumps(first), json.dumps(unavailable), json.dumps(fixed)])
+            report = self.run_mocked([json.dumps(first), json.dumps(unavailable), json.dumps(fixed)])
         self.assertEqual(report["status"], "succeeded")
         self.assertIn("export 失败", report["attempts"][0]["execution_error"])
         self.assertIn("install 失败", report["attempts"][1]["execution_error"])
