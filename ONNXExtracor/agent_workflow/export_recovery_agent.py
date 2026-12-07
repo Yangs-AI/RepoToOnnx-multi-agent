@@ -85,16 +85,24 @@ def execute_plan(result: RecoveryResult, task_dir: Path, attempt_number: int, ex
         log_path = task_dir / f"{stage}_{attempt_number}.log"
         record = {"stage": stage, "command": command, "log_path": str(log_path)}
         execution["steps"].append(record)
-        process = subprocess.run(
-            command,
-            cwd=working_directory,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env=env,
-            timeout=1500,
-        )
+        try:
+            process = subprocess.run(
+                command,
+                cwd=working_directory,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=env,
+                timeout=1500,
+            )
+        except subprocess.TimeoutExpired as error:
+            stdout = error.stdout.decode("utf-8", errors="replace") if isinstance(error.stdout, bytes) else (error.stdout or "")
+            stderr = error.stderr.decode("utf-8", errors="replace") if isinstance(error.stderr, bytes) else (error.stderr or "")
+            log_path.write_text(f"{stdout}{stderr}\n执行超时（超过 {error.timeout} 秒）\n", encoding="utf-8")
+            record["returncode"] = None
+            raise
         log_path.write_text(process.stdout + process.stderr, encoding="utf-8")
         record["returncode"] = process.returncode
         if process.returncode != 0:
@@ -203,9 +211,12 @@ def run_preparation(scout_report: dict, task_dir: Path, target_agent: str, instr
                 attempt["execution"] = execution
                 try:
                     execute_plan(result, task_dir, attempt_number, execution, installation)
-                except subprocess.CalledProcessError as error:
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
                     step = execution["steps"][-1]
-                    message = f"{step['stage']} 失败，退出码 {error.returncode}。请读取完整日志：{step['log_path']}"
+                    if isinstance(error, subprocess.TimeoutExpired):
+                        message = f"{step['stage']} 超时（超过 {error.timeout} 秒）。请读取超时前已捕获的日志：{step['log_path']}"
+                    else:
+                        message = f"{step['stage']} 失败，退出码 {error.returncode}。请读取完整日志：{step['log_path']}"
                     attempt["execution_error"] = message
                     if attempt_number == max_attempts:
                         raise RuntimeError("安装、导出、验证或 DAG 转换失败，已达到修复次数上限，详见恢复报告和日志") from error
